@@ -1,0 +1,140 @@
+As discussed in the introduction, cybersecurity incident response (IR) generally is the responsibility for a team of professionals, and the team can be designated under different names. The creation and formal designation of the team itself is not a sign of success, as most of the teams cannot reach their potential while some fail altogether \cite{kleij2017a}. Therefore, building a team requires more than a group of experts. While there are alternatives suggesting a different approach for effectiveness \cite{kleij2017a}, \cite{bhaskar2005a}, \cite{grispos2014a}, almost all of them are based on several assumptions:
+
+\begin{itemize}
+\item Organization designated a team of cybersecurity professionals for incident response
+\item The team is tasked and supported as the one and only responsible unit for incident response
+\item Team is or should be capable of handling incidents by itself.
+\end{itemize}
+
+However, those assumptions fall short to reflect the overall perspective. Here the main assumptions to be used in the research:
+\begin{enumerate}
+\item IR is greater than security teams, e.g., SOC, CERT, CIRT, CSIRT.
+\item IR requires ad hoc teams.
+\item IR requires all parts of the organization to contribute.
+\item IR requires effective teamwork, leadership and situational awareness.
+\item IR requires special training to provide above.
+\end{enumerate}
+
+Therefore, hereafter the term \textit{incident response teams} or \textit{IR teams} will be used to include all sizes of teams which are assigned for incident response. The closes definition to fit into our perspective is from the study of Bhaskar et al., as "A security team is mainly an \textit{ad hoc} group of company employees who are assembled together in the event of an emergency"\cite{bhaskar2005a}. Based on this summary, it is possible to come up with a new definition: \textbf{An IR team is an \textit{ad hoc} group of members of an organization who are assigned by an authority and built into a cross-functional task force in order to respond to an incident"}.
+
+This very broad definition has several points that cover the aspects above:
+
+\begin{enumerate}
+\item The team is \textit{ad hoc}, meaning it is assembled in the event of an emergency
+\item The team members are assigned by an authority, which makes it a purposefully elected group of professionals who are crucial for the IR process
+\item The team is built. A specific process is designed and implemented by the organization to build the team to fit for the purpose.
+\item The team is cross-functional. IR team is not limited to a security team such as SOC, CERT, CSIRT. The election pool is organization-wide.
+\item The team a task force. The IR team is a business unit specially designed for a task with a pre-defined hierarchical organization. The level and type of hierarchy is not important while existence of a hierarchy matters by the definition.
+\item Purpose-driven: The sole purpose of this team is to respond to an incident. Therefore, the organization of this team needs to focus on the needs of the incident response requirements of the organization.
+\end{enumerate}
+
+Based on the definition, this study, first, focuses on the characteristics of \textit{ad hoc} teams or task teams. Second, the selected approach for building teams for emergencies is analyzed. The approach is called Crew Resource Management (CRM), a field-tested approach used primarily in aviation. Third and last part is going to focus on Team Mental Model (TMM) or Shared Mental Model (SMM) as the skill to develop and measure as an objective.
+
+
+\section{Ad Hoc Teams or Task Teams}
+
+The IR team of an organization not only includes IT or security staff, but also the management, customer support, business relationship or public relationship staff of the organization in crisis times. Even though the IR responders can extend to consultants, partners, parent or subsidiary organizations’ IT or cybersecurity units and field engineers of vendors depending on the scale of the incident, out-of-organization aspects are out of the scope of this study.
+
+The approach to use task teams as a basis for emergency response teams is not new while implementation or adaptation to cybersecurity field is limited at the time of this study. An assumption of this research is that the nature of IR teams carries the characteristics of other emergency response teams, including but not limited with disaster response teams, aviation crews, military units, and fire departments. This assumption will lead to have a wider pool of literature to review.
+
+The comprehensive approach to incident response requires a review of the incident response capability as a team. Hence, the team will be analyzed by the characteristics:
+\begin{enumerate}
+\item \textbf{Time:} The incident response capability is mostly a continuous team allocated in-house. However, when it comes to external participants, the continuous timeline of processes are cut off and becomes an on-demand practice. As the demand occurs either during or after a crisis, the “team” is focused on a temporary period to accomplish its goals.
+\item \textbf{Team:} As mentioned several times, the heterogeneous structure of the team is a theme of incident response capability: by job definitions, by organizational role, by hierarchical positioning, by technical capability, by integration in processes. Incident response teams are made of professionals yet in different areas of expertise, which is also a core feature. Also, when it comes to cross-functional units in the same organization, or inter-organizational units, a new problem space arises based on trust and control over the team. Team characteristics are by design since it is a purpose or task-based organization.
+\item \textbf{Task:} The task is to respond to the incident effectively within the resources to prevent a disaster for the organization. The definition of the disaster is specified by the management of the organization, along with the reserved resources. The task itself -responding to incident- is a product of management, too. The management's risk approach -whether structured or not- is the sole initiator of building the incident response capability. Since the task itself is the \textit{reason d'être} of the incident response capability, the structure of the team is solely focused on the limits specified by the management, not the type, category, or impact of any specific incident.
+\item \textbf{Context:} The context of the capability is based on two levels: organizational and social levels. Organization that creates the incident response capability does not have to be a project-based organization (PBO) but the nature of incident being a non-continuous, semi-random and temporary event, converts the team into a reactional force in crisis times and continuous training audience in other times. Because without an actual incident, there is no outcome expected from the IR process. In this case even though the organization level of the context is not based on temporary production units -projects, the social context of cybersecurity incidents forces the teams to adapt the nature of the incidents.
+\end{enumerate}
+
+Based on these characteristics, it would be suitable to call any kind of incident response capability as a task team. Task teams then might be called a temporary organizational form built on the themes mentioned above: The team is assembled in a period to accomplish a non-continuous task \cite{bakker2010a}. Therefore, current studies on task teams and similar temporary organizations are chosen as the core to discuss the team building and management complexity in incident response capability context.
+
+On the other hand, van der Haar defines several specific points to the characteristics of \textit{ad hoc} multidisciplinary emergency management teams\cite{haar2014a}, depicted in Table \ref{tab:haar_characteristics}.
+
+\begin{longtable}[c]{|l|}
+\hline
+\textbf{Team} \\ \hline
+Highly skilled members \\
+A mix of experience and resources \\
+Interdependent \\
+Frequent changes in team composition \\ \hline
+\textbf{Task} \\ \hline
+Urgent, immediate response needed \\
+Unpredictable \\
+Highly consequential \\
+With a clear common goal \\
+In some cases, also training their novice members \\
+Calls for team work \\ \hline
+\caption{Characteristics of ad hoc multidisciplinary emergency
+management teams.}
+\label{tab:haar_characteristics}\\
+\end{longtable}
+
+\section{Team Mental Models (TMM)}
+
+Shared mental models (SMM) or team mental models (TMM) are studied in depth in several field. In one of the earliest works, Cannon-Bowers \textit{et al} TMMs are defined as "as knowledge structures held by members of a team that enable them to form accurate explanations and expectations for the task, and, in turn, to coordinate their actions and adapt their behavior to demands of the task and other team members"\cite{cannon1993a}. On the other hand. Mohammed \textit{et al} provided a simpler definition which focuses on "members being on the 
+same page with respect to what tasks to perform and with whom to coordinate actions"\cite{mohammed2010a}. Another study focusing on the dynamic nature defines the TMM as "a mental representation of the team’s work shared by team members that emerges as they interact in the workplace"\cite{wise2022a}. According to Mathieu \textit{et al}, "the function of shared mental models is to allow team members to draw on their own well-structured knowledge as a basis for selecting actions that are consistent and coordinated with those of their teammates"\cite{mathieu2000a}.
+
+Even though it is not aimed to to redefine the TMM as a part of the research, it is important to focus on the similarities and differences in the definitions to understand the framework. It is necessary to understand TMMs to find a correlation between TMMs and effectiveness. In  the work of Mathieu \textit{et al}, a meta-analysis on the work on TMM/SMM area was conducted. It is found that several TMMs can co-exist in the same group and most commonly used ones are \textit{team} and \textit{task} TMMs. While \textit{task TMM} suggests that "team members hold a common schema regarding their task and the potential role that the broader environment may play", \textit{team TMM} approaches "represent a shared understanding among team members about how they will interact with one another"\cite{mathieu2008a}. Based on this approach, it is found that "team TMMs have a direct impact on performance, in contrast to task TMMs, which evidenced an indirect effect through their effect on processes"\cite{mathieu2000a}.
+
+On the effectiveness of TMMs, several studies found correlation in different levels. A study found that neither task not team TMMs has direct effect on efficiency while the interaction of two provided a positive relationship \cite{smith2005a}. On the other hand, Lim and Klein found "a direct relationship between team mental model similarity and team performance"\cite{lim2006a}.
+
+In order to measure TMMs, two properties of TMMs have been defined: similarity and accuracy. \textit{Similarity} is defined as "the extent to which team members’ mental models are consistent with one another" \cite{mathieu2005a}. While similarity is important, it alone does not guarantee improved performance within a team. Consider a scenario where individual mental models are similar but flawed, leading to incorrect understandings of the task at hand. Imagine a situation where every team member shares the same mistaken conception of their common objective. In such cases, despite the similarity in mental models, the team is unlikely to achieve successful task completion. It's crucial to recognize that mere similarity among mental models is insufficient for achieving desired outcomes. In fact, if team members hold flawed or incorrect beliefs about their collective task, the team's performance will likely suffer. \textit{Accuracy}, on the other hand, is a property "defined by the degree of overlap between trainee mental models and an expert referent
+model", where the expert referent model is an abstract model referring to a known "true state of the world"\cite{edwards2006a}.
+
+Also, the meta-analysis of studies on TMM by Burtscher et al \cite{burtscher2012a} has shown that there is not a standard on measuring TMMs in general. The results can be seen on [Table \ref{table:burtscherTmm}]. The numbers in parenthesises indicates the number of studies related to the type, property, measurement or analysis method.
+
+\begin{landscape}
+\begin{center}
+
+\begin{longtable}{|p{2.8cm}|p{2.6cm}|p{2.5cm}|p{4.8cm}|p{5.6cm}|} \hline
+Name of Cluster & Type of TMM & Property of TMM & Measurement of TMM & Analysis of TMM \\ \hline
+\endfirsthead
+%
+\multicolumn{5}{c}%
+{{\bfseries Table \thetable\ continued from previous page}} \\ \hline
+\endhead
+%
+\multirow{4}{2.4cm}{Student Project Teams}  & Team (3) & Similarity (5) & Likert-type questionnaire (2) & r\textsubscript{wg} (2), Higgins Formula (1) \\
+& Attitudes (2) & & Open-ended questions (2) & Content analysis (1) \\
+& Interaction (2) & & Rating scale (1) & Individual coding system (1) \\
+& Task (1) & & &\\ \hline
+
+\multirow{3}{2cm}{Command and control teams} &  Task (7) & Similarity (10) & Pair-wise comparison ratings (7) &  Pathfinder (4) \\
+& Interaction (3) & Accuracy (5) & Concept mapping (3) & Individual coding system (3) \\
+& Team (3) & & & UCINET (2), Mantel Test (1) \\
+\hline
+
+\multirow{3}{2cm}{Negotiation teams} & Unspecified (4) & & Likert-type questionnaire (3) & Average agreement to scale (3) \\
+& Task (1) & Similarity (4) & Open-ended questions (1) & Content analysis (1) \\
+& Team (1) & & TMM independent variable (2) & Predefined – TMM is IV (2) \\
+\hline
+
+\multirow{5}{2cm}{Business and service teams} & Attitudes (2) & Similarity (5) & Likert-type questionnaire (3) & Coefficient of variation (1) \\
+& Team (2) & & Pair-wise comparison ratings (2) & Average agreement to scale (1) \\
+& Task (2) & & & Multidimensional scaling (1)\\
+& & & & Randomization test (1)\\
+& & & & Average Euclidean distance (1)\\
+\hline
+
+\multirow{4}{2cm}{Action teams} & Task (4) & & Likert-type questionnaire (2) & Phi coefficient (2) \\
+& Interaction (2) & Similarity (6) & Card sorting (3) & Pathfinder (1) \\
+& Team (1) & Accuracy (5) & Pair-wise comparison ratings (1) & Average Euclidean distance (1) \\
+& Unspecified (1) & & Observation (time based) (1) & r\textsubscript{wg} (1), average correlation (1) \\
+\hline
+
+\multirow{5}{2cm}{Summary (only multiple mentions included)} & Task (13) &  & Likert-type questionnaire (10) & Pathfinder (5) \\
+& Team (11) & & Pair-wise comparison ratings (9) & Average agreement to scale (4) \\
+& Interaction (7) & Accuracy (9) & Concept mapping (3) & Individual coding system (3) \\
+& Attitudes (4) & & Open-ended questions (3) & r\textsubscript{wg} (3), Content analysis (2) \\
+& Unspecified (4) & & Card sorting (2) & Average Euclidean distance (2)\\
+\hline
+
+\caption{TMM research meta-analysis results by Burtscher \textit{et al}.}
+\label{table:burtscherTmm}\\
+\end{longtable}
+
+\end{center}
+\end{landscape}
+
+The results demonstrate that there is no standardized method for determining the similarity and accuracy properties. Researchers employed 10 different methods in total to analyze the TMM and 7 different methods to measure it in the 33 papers analyzed. Furthermore, there is no uniformity with regard to the TMM attribute: only 9 studies used an accuracy metric; nearly all studies used a similarity score instead\cite{burtscher2012a}.
+
+Under these circumstances, it is hard to find an example that has been accepted as a \textit{de facto} standard in the field. However, focusing on most common used ones would be helpful in narrowing the scope. This research will focus on similarity and accuracy properties of team and task TMMs. For measuring similarity property, the questionnaire results will be compared against the team members. On the other hand, an expert view is needed to compare the TMM against "true state of the world" in order to measure accuracy. On the work of Resick \textit{et al}, the mental model questionnaire was separately completed by three experienced members of the research team who were familiar with the simulation's functionality and the scoring process. The experts then gathered to discuss any discrepancies, review their scores, and make any necessary adjustments. The three experts' assessments were averaged to create an expert mental model\cite{resick2010a}. On another research in aviation field, 25 PC flight simulator enthusiasts were used to provide the expert reference model\cite{mathieu2005a}.

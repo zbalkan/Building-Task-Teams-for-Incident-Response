@@ -1,140 +1,213 @@
-As discussed in the introduction, cybersecurity incident response (IR) generally is the responsibility for a team of professionals, and the team can be designated under different names. The creation and formal designation of the team itself is not a sign of success, as most of the teams cannot reach their potential while some fail altogether \cite{kleij2017a}. Therefore, building a team requires more than a group of experts. While there are alternatives suggesting a different approach for effectiveness \cite{kleij2017a}, \cite{bhaskar2005a}, \cite{grispos2014a}, almost all of them are based on several assumptions:
+This chapter reviews the academic literature relevant to building effective ad hoc task teams for cybersecurity incident response (IR), with a specific focus on the role of Team Mental Models (TMMs), also known as Shared Mental Models (SMMs). The review first defines the characteristics of ad hoc IR teams, drawing parallels with emergency response teams in other domains, and establishes a working definition for this context. It then delves into the theoretical foundations of TMMs, exploring their dimensions (including task, team, temporal, and complexity aspects), mechanisms, relationship with team processes, and documented links to team effectiveness. Crucially, it examines the unique challenges and imperatives for TMM development within the specific context of ad hoc IR teams. Subsequently, it discusses strategies for developing TMMs and addresses critical perspectives and measurement considerations within TMM research, including a summary of methods used in prior studies.
+
+\section{Defining and Characterizing Ad Hoc Incident Response Teams}
+\label{sec:defining_ir_teams}
+
+While cybersecurity incident response is often associated with designated security teams (e.g., SOC, CERT, CSIRT), the reality in many organizations is more complex. Common assumptions—that a single, designated team handles all response, is fully capable independently, and is continuously operational—often fall short \cite{kleij2017a}. Instead, effective IR frequently requires a broader, more flexible approach involving participants from across the organization.
+
+This research adopts the perspective that IR necessitates ad hoc teams, requires contributions from various organizational units, and demands effective teamwork facilitated by specialized training. Therefore, this study uses the term "IR team" broadly, aligning with Bhaskar et al.'s view of a security team as "mainly an \textit{ad hoc} group of company employees who are assembled together in the event of an emergency" \cite{bhaskar2005a}. Building on this, we propose a working definition for this thesis:
+
+\textbf{An IR team is an \textit{ad hoc} group of members of an organization who are assigned by an authority and built into a cross-functional task force in order to respond to an incident.}
+
+This definition encompasses several key aspects:
+
+\begin{enumerate}
+    \item \textbf{Ad Hoc Nature:} The team is assembled specifically for an emergency or incident.
+    \item \textbf{Assigned Membership:} Members are purposefully selected by an authority based on the needs of the response.
+    \item \textbf{Built Structure:} The team is intentionally formed, implying a designed process rather than spontaneous grouping.
+    \item \textbf{Cross-Functional:} Membership extends beyond dedicated security personnel, drawing from relevant parts of the organization.
+    \item \textbf{Task Force:} It operates as a structured unit with a defined hierarchy and purpose.
+    \item \textbf{Purpose-Driven:} The team's sole reason for existence is incident response.
+\end{enumerate}
+
+These characteristics align closely with the concept of "task teams" or temporary organizations formed to accomplish non-continuous tasks \cite{bakker2010a}. Furthermore, the nature of IR teams mirrors characteristics identified by van der Haar \cite{haar2014a} for ad hoc multidisciplinary emergency management teams, as summarized in Table~\ref{tab:adhoc_characteristics}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Characteristics of Ad Hoc Multidisciplinary Emergency Management Teams (Adapted from van der Haar, 2014 \cite{haar2014a})}
+    \label{tab:adhoc_characteristics}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Category} & \textbf{Characteristics} \\
+        \midrule
+        \textbf{Team} & Highly skilled members \\
+                      & A mix of experience and resources \\
+                      & Interdependent \\
+                      & Frequent changes in team composition \\
+        \addlinespace
+        \textbf{Task} & Urgent, immediate response needed \\
+                      & Unpredictable \\
+                      & Highly consequential \\
+                      & With a clear common goal \\
+                      & In some cases, also training their novice members \\
+                      & Calls for teamwork \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Framing IR teams within this context of ad hoc, multidisciplinary task teams allows for leveraging a broader literature base from emergency management, aviation, and military domains to understand their unique team building and coordination complexities.
+
+\section{Understanding Team Mental Models (TMMs)}
+\label{sec:understanding_tmms}
+
+Team Mental Models (TMMs) are shared cognitive structures that enable team members to understand their tasks, coordinate their actions, and adapt to dynamic situations effectively. Foundational definitions describe TMMs as "knowledge structures held by members of a team that enable them to form accurate explanations and expectations for the task, and, in turn, to coordinate their actions and adapt their behavior to demands of the task and other team members" \cite{cannon1993a}, or more simply, ensuring members are "on the same page" regarding tasks and coordination \cite{mohammed2010a}. These shared representations emerge through interaction and allow members to leverage structured knowledge for coordinated action \cite{wise2022a, mathieu2000a}.
+
+\subsection{Dimensions and Properties of TMMs}
+\label{subsec:tmm_dimensions}
+
+Research suggests TMMs are multi-dimensional and characterized by several properties. The most commonly cited dimensions, following Mathieu et al. \cite{mathieu2000a, mathieu2008a}, are:
 
 \begin{itemize}
-\item Organization designated a team of cybersecurity professionals for incident response
-\item The team is tasked and supported as the one and only responsible unit for incident response
-\item Team is or should be capable of handling incidents by itself.
+    \item \textbf{Task TMM:} A shared understanding regarding the task itself, including goals, procedures, strategies, potential environmental factors, and equipment/technology involved.
+    \item \textbf{Team TMM:} A shared understanding among members about how they interact, including roles, responsibilities, communication patterns, expertise location (who knows what), and interaction norms.
 \end{itemize}
 
-However, those assumptions fall short to reflect the overall perspective. Here the main assumptions to be used in the research:
+Beyond these core dimensions, other aspects have gained attention:
+
+\begin{itemize}
+    \item \textbf{Temporal TMM:} Recognizing the importance of time in team coordination, researchers have highlighted the Temporal TMM, defined as "the team members’ consistent understanding and representation of the time aspect of the task completion process" \cite[citing Zhang \& Cen, 2014]{li2021a}. This includes shared cognition regarding task deadlines, pacing, rhythm, sequence, and time milestones \cite[citing Gevers et al., 2006; Standifer \& Bluedorn, 2006]{li2021a}. This dimension is particularly relevant in time-critical incident response scenarios where synchronization and pacing are crucial \cite{li2021a}.
+    \item \textbf{TMM Complexity:} Moving beyond simple agreement, Uitdewilligen et al. \cite{uitdewilligen2023a} emphasize the importance of \textit{mental model complexity}, defined as "the number of elements captured in team members’ mental models and the degree to which these elements are related to each other." Drawing on the concept of \textit{requisite complexity} \cite[citing Weick, 1979; Uhl-Bien et al., 2007]{uitdewilligen2023a}, they argue that in dynamic environments, the richness and interconnectedness of a team's mental model—its complexity—may be crucial for processing novel information, engaging in effective information search, and adapting successfully, potentially offering predictive power beyond similarity and accuracy alone \cite{uitdewilligen2023a}.
+\end{itemize}
+
+Key properties used to evaluate TMMs are:
+
+\begin{itemize}
+    \item \textbf{Similarity:} The extent to which team members’ mental models align or overlap \cite{mathieu2005a}.
+    \item \textbf{Accuracy:} The degree to which the team's (shared) mental model corresponds to an objective standard or expert model \cite{edwards2006a}.
+\end{itemize}
+
+These dimensions and properties interact. For instance, high similarity on an inaccurate model can be detrimental \cite{mathieu2000a}. Furthermore, the complexity of the shared model might influence the team's ability to maintain accuracy in dynamic situations \cite{uitdewilligen2023a}.
+
+\subsection{TMM Mechanisms and Team Processes}
+\label{subsec:tmm_mechanisms}
+
+TMMs exert their influence on team performance through several key cognitive and behavioral mechanisms:
+
+\begin{itemize}
+    \item \textbf{Implicit Coordination:} Shared understanding allows members to anticipate teammates’ actions and information needs, enabling smoother coordination with less need for explicit communication. This is vital in high-tempo operations where communication bandwidth is limited \cite{rico2008a}.
+    \item \textbf{Shared Situation Awareness (SA):} TMMs provide the cognitive framework upon which team members build and maintain a common understanding of the current situation, interpreting information similarly and developing shared expectations \cite{endsley1995a}.
+    \item \textbf{Team Adaptation:} Accurate, shared, and sufficiently complex TMMs provide a stable cognitive foundation that helps teams collectively make sense of unexpected events and adapt their strategies more effectively and coherently when faced with novelty or changing demands \cite{burtscher2010a, uitdewilligen2018a, waller2004a}.
+    \item \textbf{Error Management:} A shared understanding of correct procedures and expected actions helps team members detect deviations and potential errors more readily, facilitating timely correction.
+    \item \textbf{Backup and Monitoring:} Team TMMs, particularly knowledge of roles and expertise, inform members about who might need assistance and when, enabling proactive monitoring and backup behaviors \cite{salas2005a}.
+\end{itemize}
+
+These mechanisms link TMMs (as coordinating structures) to observable team processes, such as those identified by Salas et al. \cite{salas2005a} (often termed the "Big Five"): team leadership, mutual monitoring, backup behavior, adaptability, and team orientation. While TMMs are generally thought to enhance these processes, some research in dispersed teams suggests coordinating mechanisms like TMMs and structured communication might have a more direct impact on effectiveness than the mediating processes themselves \cite{johnsen2022a}.
+
+\subsection{TMMs and Team Effectiveness}
+\label{subsec:tmm_effectiveness}
+
+The link between TMMs and team effectiveness is well-documented, although the specifics can vary. Mathieu et al. \cite{mathieu2000a} found in their meta-analysis that team TMMs had a direct impact on performance, whereas task TMMs influenced performance indirectly through team processes. DeChurch and Mesmer-Magnus \cite{dechurch2010a} conducted a broader meta-analysis confirming a strong positive relationship between TMMs (both similarity and accuracy) and team performance, mediated by team processes. However, other studies suggest interactions are key; Smith-Jentsch et al. \cite{smith2005a} found that neither task nor team TMMs alone directly affected efficiency, but their interaction did. Lim and Klein \cite{lim2006a} reported a direct positive relationship between TMM similarity and team performance in their field study. More recent work also highlights the positive predictive effect of Temporal TMM on team performance \cite{li2021a}. This body of work collectively supports the notion that fostering shared understanding—across task, team, and temporal dimensions—is crucial for effective teamwork, justifying efforts to measure and potentially enhance TMMs in IR teams.
+
+\section{Team Mental Models in Ad Hoc Incident Response Teams: Challenges and Imperatives}
+\label{sec:tmm_in_adhoc_ir}
+
+While the foundational concepts of Team Mental Models (TMMs) offer a powerful lens for understanding team effectiveness \cite{cannon1993a, mohammed2010a}, their application to the unique context of ad hoc cybersecurity Incident Response (IR) teams requires careful consideration. As established in Section~\ref{sec:defining_ir_teams}, these teams possess distinct characteristics—temporariness, cross-functional composition, urgent task demands, potential geographical dispersion, and a lack of shared interaction history \cite{haar2014a}—that create both significant challenges and heightened imperatives for developing shared cognitive structures.
+
+\textbf{Challenges to TMM Development in Ad Hoc IR Teams:}
+
+The very nature of ad hoc IR teams hinders the organic development of TMMs often observed in more stable teams:
+
 \begin{enumerate}
-\item IR is greater than security teams, e.g., SOC, CERT, CIRT, CSIRT.
-\item IR requires ad hoc teams.
-\item IR requires all parts of the organization to contribute.
-\item IR requires effective teamwork, leadership and situational awareness.
-\item IR requires special training to provide above.
+    \item \textbf{Lack of Shared History:} Unlike standing teams that develop shared understanding through repeated interactions over time, ad hoc IR teams are assembled rapidly, often with members who have never worked together. This absence of shared experience prevents the natural emergence and refinement of both task and team TMMs \cite{mohammed2010a}.
+    \item \textbf{Member Heterogeneity:} IR teams are typically cross-functional, bringing together experts from diverse domains (IT security, legal, communications, management). While this diversity is necessary for comprehensive response, it also means members arrive with different professional jargon, assumptions, priorities, and pre-existing mental models, complicating the process of achieving cognitive convergence \cite{mccomb2007a}.
+    \item \textbf{Time Pressure and Urgency:} Incident response scenarios are characterized by high stakes and extreme time constraints. This operational tempo leaves little room for the explicit communication, negotiation, and clarification typically required to build shared understanding, particularly in newly formed teams \cite{waller2004a}. Teams must often act before fully formed TMMs can be established through dialogue.
+    \item \textbf{Dynamic and Unpredictable Tasks:} Cybersecurity incidents are often novel and rapidly evolving. This requires teams to constantly update their understanding of the situation (Shared Situation Awareness) and adapt their strategies. Building and maintaining accurate, shared, and sufficiently complex TMMs is significantly more difficult when the task environment itself is unstable \cite{burtscher2010a, uitdewilligen2023a}.
+    \item \textbf{Geographical Dispersion:} In many modern IR scenarios, team members may be physically separated, relying solely on communication technologies. This limits non-verbal cues, restricts peripheral awareness of others' activities, and can impede the development of shared awareness and trust, making the implicit coordination facilitated by TMMs harder to achieve \cite{johnsen2022a}.
 \end{enumerate}
 
-Therefore, hereafter the term \textit{incident response teams} or \textit{IR teams} will be used to include all sizes of teams which are assigned for incident response. The closes definition to fit into our perspective is from the study of Bhaskar et al., as "A security team is mainly an \textit{ad hoc} group of company employees who are assembled together in the event of an emergency"\cite{bhaskar2005a}. Based on this summary, it is possible to come up with a new definition: \textbf{An IR team is an \textit{ad hoc} group of members of an organization who are assigned by an authority and built into a cross-functional task force in order to respond to an incident"}.
+\textbf{The Imperative for TMMs in Ad Hoc IR Teams:}
 
-This very broad definition has several points that cover the aspects above:
+Despite these formidable challenges, the need for effective TMMs in ad hoc IR teams is arguably \textit{greater} than in stable teams. The inherent lack of shared history and the high-pressure, complex nature of the task mean that teams cannot rely on established routines or lengthy deliberation. Effective performance hinges on the ability to rapidly achieve a functional level of shared understanding:
+
+\begin{itemize}
+    \item \textbf{Facilitating Implicit Coordination:} Given limited time for explicit communication, a shared understanding of the task, roles, and likely contingencies allows members to anticipate each other’s needs and actions, enabling smoother, faster coordination \cite{rico2008a}.
+    \item \textbf{Enabling Rapid Adaptation:} A common grasp of the overall goals and key team capabilities (even if basic), potentially supported by a sufficiently complex shared model, provides a foundation upon which teams can collectively make sense of unexpected events and adapt their approach more coherently \cite{uitdewilligen2018a, uitdewilligen2023a}.
+    \item \textbf{Bridging Heterogeneity:} Shared models, even if focused on core aspects of the immediate task and interaction protocols, can help bridge the gaps created by diverse professional backgrounds, providing a common language and framework for collaboration.
+\end{itemize}
+
+Therefore, the central challenge for ad hoc IR teams is not \textit{whether} TMMs are needed, but \textit{how} they can be developed or scaffolded quickly enough to be effective within the constraints of the situation. This highlights the potential importance of interventions, such as targeted training or structured briefings, designed to accelerate TMM convergence before or during the initial phases of team formation and task execution. The subsequent section explores literature related to such TMM development and training strategies.
+
+\section{Strategies for Developing Team Mental Models}
+\label{sec:developing_tmms}
+
+Given the inherent challenges to organic TMM development in ad hoc IR teams (as discussed in Section~\ref{sec:tmm_in_adhoc_ir}), researchers and practitioners have explored various strategies aimed at accelerating the formation of shared cognitive structures. The premise is that targeted interventions can help team members quickly get "on the same page," even without extensive shared history. Literature suggests several promising approaches:
 
 \begin{enumerate}
-\item The team is \textit{ad hoc}, meaning it is assembled in the event of an emergency
-\item The team members are assigned by an authority, which makes it a purposefully elected group of professionals who are crucial for the IR process
-\item The team is built. A specific process is designed and implemented by the organization to build the team to fit for the purpose.
-\item The team is cross-functional. IR team is not limited to a security team such as SOC, CERT, CSIRT. The election pool is organization-wide.
-\item The team a task force. The IR team is a business unit specially designed for a task with a pre-defined hierarchical organization. The level and type of hierarchy is not important while existence of a hierarchy matters by the definition.
-\item Purpose-driven: The sole purpose of this team is to respond to an incident. Therefore, the organization of this team needs to focus on the needs of the incident response requirements of the organization.
+    \item \textbf{Cross-Training:} This involves educating team members about the roles, responsibilities, tasks, and knowledge requirements of their teammates. By understanding what others do and know, individuals can develop more accurate \textit{team TMMs}, particularly regarding member capabilities and interaction patterns \cite{volpe1996a, marks2002a}. This understanding facilitates anticipation of others' needs and smoother coordination. While potentially time-consuming, even brief cross-training or role familiarization exercises might benefit ad hoc teams.
+    \item \textbf{Simulation-Based Training (SBT):} SBT places teams in realistic, dynamic scenarios that mimic the demands of their actual tasks. This allows members to gain shared experiences, practice coordination, develop communication strategies, and implicitly build both \textit{task and team TMMs} through collaborative problem-solving \cite{fernandez2017a, salas2009a}. SBT is particularly valuable for complex, high-stakes environments like incident response, as it provides a safe space to learn and adapt. The tabletop exercises used in this thesis align with the principles of SBT, aiming to provide a shared context for TMM development.
+    \item \textbf{Team Dimensional Training / Strategy Briefings:} This approach focuses on explicit discussion and clarification of team goals, strategies, roles, expectations, and potential contingencies \textit{before} task execution. Such pre-briefings aim to establish a baseline shared understanding (\textit{task and team TMMs}) that members can draw upon during the task \cite{smith2008a, cannon1998a, marks2000a}. For ad hoc teams, structured briefings can be a time-efficient way to establish initial cognitive alignment.
+    \item \textbf{Guided Team Self-Correction / Debriefing:} Structured post-action reviews or debriefings, where teams reflect on their performance, identify errors, discuss coordination breakdowns, and refine strategies, can significantly enhance TMM accuracy and similarity over time \cite{smith2008a}. Incorporating such reflective practices, even briefly, could benefit ad hoc teams between response phases or incidents.
+    \item \textbf{Communication Protocols and Tools:} Implementing structured communication techniques, such as Closed-Loop Communication (CLC) or standardized reporting formats, can facilitate effective information sharing. While not training TMMs directly, clear communication is essential for building and updating shared understanding, especially in geographically dispersed teams where communication channels are limited \cite{johnsen2022a, salas2005a}. Technology platforms designed for shared awareness can also support TMM development by providing a common operational picture.
 \end{enumerate}
 
-Based on the definition, this study, first, focuses on the characteristics of \textit{ad hoc} teams or task teams. The second and last part will focus on the Team Mental Model (TMM) or Shared Mental Model (SMM) as a skill to develop and measure as an objective.
+\textbf{Relevance to Ad Hoc Teams and the Current Study:}
 
+These strategies offer potential pathways to mitigate the TMM development challenges faced by ad hoc IR teams. SBT and strategy briefings seem particularly relevant due to their potential for rapid implementation. The intervention employed in this study, involving a specific TMM training session between scenarios, can be framed as a combination of strategy briefing (explicitly discussing TMM concepts and teamwork strategies) and potentially leveraging the shared experience of the first scenario (SBT element) to enhance TMM development before the second scenario. The effectiveness of such brief interventions in the complex context of ad hoc IR teams remains an important area of investigation, which this thesis aims to explore.
 
-\section{Ad Hoc Teams or Task Teams}
+\section{Measurement Considerations and Critical Perspectives on TMM Research}
+\label{sec:measurement_critical_perspectives}
 
-The IR team of an organization not only includes IT or security staff, but also the management, customer support, business relationship or public relationship staff of the organization in crisis times. Even though the IR responders can extend to consultants, partners, parent or subsidiary organizations’ IT or cybersecurity units and field engineers of vendors depending on the scale of the incident, out-of-organization aspects are out of the scope of this study.
+While the Team Mental Model (TMM) construct offers valuable insights into team cognition and performance, a critical perspective acknowledges several ongoing debates, limitations, and measurement challenges within the literature. Understanding these nuances is crucial for interpreting TMM research and applying the concepts appropriately, particularly in complex domains like cybersecurity incident response.
 
-The approach to use task teams as a basis for emergency response teams is not new while implementation or adaptation to cybersecurity field is limited at the time of this study. An assumption of this research is that the nature of IR teams carries the characteristics of other emergency response teams, including but not limited with disaster response teams, aviation crews, military units, and fire departments. This assumption will lead to have a wider pool of literature to review.
+\subsection{Properties of TMMs: Similarity, Accuracy, and Complexity}
+\label{subsec:tmm_properties_revisited}
 
-The comprehensive approach to incident response requires a review of the incident response capability as a team. Hence, the team will be analyzed by the characteristics:
+As previously introduced, key properties used to characterize TMMs include:
+
+\begin{itemize}
+    \item \textbf{Similarity:} The extent to which team members’ mental models align or overlap \cite{mathieu2005a}.
+    \item \textbf{Accuracy:} The degree to which the team's (shared) mental model corresponds to an objective standard or expert model \cite{edwards2006a}.
+    \item \textbf{Complexity:} The richness of the model, encompassing the number of concepts and the degree of interconnectedness between them \cite{uitdewilligen2023a}.
+\end{itemize}
+
+It is crucial to consider these properties in conjunction. High similarity alone is insufficient and can even be detrimental if the shared model is inaccurate (i.e., the team is confidently wrong together) \cite{mathieu2000a, santos2016a}. Similarly, a simple but accurate model might be less adaptive in complex situations than a more complex, nuanced model \cite{uitdewilligen2023a}. Measuring accuracy, however, presents challenges in defining a suitable expert referent model, especially for complex tasks. Examples from literature include averaging ratings from experienced researchers familiar with a simulation \cite{resick2010a} or using subject matter experts from the domain \cite{edwards2006a}. Measuring complexity adds another layer, often requiring network analysis techniques applied to elicited knowledge structures \cite{uitdewilligen2023a}.
+
+\subsection{Heterogeneity in TMM Measurement}
+\label{subsec:measurement_heterogeneity}
+
+A significant challenge in synthesizing TMM research is the lack of standardized measurement approaches. The meta-analysis by Burtscher et al. \cite{burtscher2012a} highlighted this heterogeneity across 33 studies, revealing diverse methods for assessing different TMM types and properties. Table~\ref{tab:tmm_measurement_summary} provides a summary adapted from their findings.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Summary of TMM Measurement Approaches in Selected Studies (Adapted from Burtscher et al., 2012 \cite{burtscher2012a})}
+    \label{tab:tmm_measurement_summary}
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{lllll}
+        \toprule
+        \textbf{Cluster} & \textbf{Common TMM Types (Studies)} & \textbf{Property (Studies)} & \textbf{Common Measurement Methods (Studies)} & \textbf{Common Analysis Methods (Studies)} \\
+        \midrule
+        Student Project Teams & Team (3), Attitudes (2) & Similarity (5) & Likert questionnaire (2), Open-ended Q (2) & rwg (2), Content analysis (1), Higgins Formula (1) \\
+        Command \& Control Teams & Task (7), Team (3) & Similarity (10) & Pair-wise comparison ratings (7), Concept Map (3) & Pathfinder (4), Indiv. Coding (3), UCINET (2) \\
+         & Interaction (3) & Accuracy (5) &  &  \\
+        Negotiation Teams & Task (1), Team (1) & Similarity (4) & Likert questionnaire (3), TMM as IV (2) & Avg. Agreement (3), Content analysis (1) \\
+        Business \& Service Teams & Attitudes (2), Team (2) & Similarity (5) & Likert questionnaire (3), Pair-wise ratings (2) & Coeff. Variation (1), Avg. Agreement (1), MDS (1) \\
+        Action Teams & Task (4), Interaction (2) & Similarity (6) & Card sorting (3), Likert questionnaire (2) & Phi coeff (2), Pathfinder (1), Avg. Corr (1) \\
+         & Team (1) & Accuracy (5) & Pair-wise comparison ratings (1) & Avg. Euclidean Dist (1), rwg (1) \\
+        \midrule
+        \textbf{Overall (Multiple Mentions)} & \textbf{Task (13), Team (11)} & \textbf{Accuracy (9)} & \textbf{Likert Q (10), Pair-wise ratings (9)} & \textbf{Pathfinder (5), Avg. Agreement (4), rwg (3)} \\
+         & \textbf{Interaction (7)} &  & \textbf{Concept Map (3), Open-ended Q (3)} & \textbf{Indiv. Coding (3), Content Analysis (2)} \\
+        \bottomrule
+    \end{tabular}
+    }
+    \parbox{\textwidth}{\footnotesize \textit{Note:} Numbers in parentheses indicate the count of studies within that cluster/category using the specified type/property/method/analysis in the Burtscher et al. (2012) review. This table simplifies the original for clarity.}
+\end{table}
+
+As the table illustrates, researchers employed numerous distinct methods (e.g., 10 analysis techniques, 7 primary measurement approaches). Notably, similarity was assessed far more often than accuracy (only 9 studies included accuracy), and complexity was not explicitly captured in this review \cite{burtscher2012a}. This lack of standardization makes direct comparison across studies difficult and underscores the need for researchers to clearly justify their chosen measurement approach based on their specific research questions and context.
+
+\subsection{Ongoing Debates and Critical Considerations}
+\label{subsec:debates_limitations}
+
+Beyond specific methods, broader debates and limitations exist:
+
 \begin{enumerate}
-\item \textbf{Time:} The incident response capability is mostly a continuous team allocated in-house. However, when it comes to external participants, the continuous timeline of processes are cut off and becomes an on-demand practice. As the demand occurs either during or after a crisis, the “team” is focused on a temporary period to accomplish its goals.
-\item \textbf{Team:} As mentioned several times, the heterogeneous structure of the team is a theme of incident response capability: by job definitions, by organizational role, by hierarchical positioning, by technical capability, by integration in processes. Incident response teams are made of professionals yet in different areas of expertise, which is also a core feature. Also, when it comes to cross-functional units in the same organization, or inter-organizational units, a new problem space arises based on trust and control over the team. Team characteristics are by design since it is a purpose or task-based organization.
-\item \textbf{Task:} The task is to respond to the incident effectively within the resources to prevent a disaster for the organization. The definition of the disaster is specified by the management of the organization, along with the reserved resources. The task itself -responding to incident- is a product of management, too. The management's risk approach -whether structured or not- is the sole initiator of building the incident response capability. Since the task itself is the \textit{reason d'être} of the incident response capability, the structure of the team is solely focused on the limits specified by the management, not the type, category, or impact of any specific incident.
-\item \textbf{Context:} The context of the capability is based on two levels: organizational and social levels. Organization that creates the incident response capability does not have to be a project-based organization (PBO) but the nature of incident being a non-continuous, semi-random and temporary event, converts the team into a reactional force in crisis times and continuous training audience in other times. Because without an actual incident, there is no outcome expected from the IR process. In this case even though the organization level of the context is not based on temporary production units -projects, the social context of cybersecurity incidents forces the teams to adapt the nature of the incidents.
+    \item \textbf{Structural vs. Perceptual Measures:} The trade-offs between objective but laborious structural measures (e.g., Pathfinder, concept mapping) and easier but potentially more subjective perceptual measures (e.g., questionnaires, rwg) remain a key discussion point \cite{mohammed2010a, dechurch2010a, rensburg2022a}. This study attempts to bridge this by using perceptual Likert/MC items (analyzed with rwg and agreement indices) and a text-based similarity measure (SBERT) derived from open-ended responses.
+    \item \textbf{Context-Specificity vs. Generalizability:} Balancing the need for measures sensitive to specific task contexts against the desire for generalizable scales applicable across diverse teams is an ongoing challenge \cite{rensburg2022a}.
+    \item \textbf{Generalizability from Lab/Stable Teams:} Findings from controlled lab settings or stable, experienced teams (e.g., aviation) may not fully generalize to the high-stress, dynamic, and unfamiliar context of ad hoc IR teams \cite{waller2004a}.
+    \item \textbf{Potential Downsides of High Similarity/Convergence:} Extreme cognitive convergence could stifle creativity, reduce vigilance, or lead to groupthink, potentially hindering adaptation to truly novel situations \cite{janis1972a}. The role of constructive disagreement or cognitive diversity warrants consideration.
+    \item \textbf{Dynamic Nature:} TMMs evolve over time through team interaction and learning. Capturing this temporal dynamic is difficult, with many studies relying on static pre/post measures \cite{mohammed2010a}. Longitudinal studies are needed to better understand TMM development trajectories \cite{uitdewilligen2023a}.
+    \item \textbf{Complexity of Team Cognition:} TMMs are part of a larger system including other cognitive constructs like transactive memory systems (knowledge of who knows what) and shared situation awareness (understanding of the current state). Their interactions are complex and measuring TMMs in isolation may provide an incomplete picture \cite{fernandez2017a}.
 \end{enumerate}
 
-Based on these characteristics, it would be suitable to call any kind of incident response capability as a task team. Task teams then might be called a temporary organizational form built on the themes mentioned above: The team is assembled in a period to accomplish a non-continuous task \cite{bakker2010a}. Therefore, current studies on task teams and similar temporary organizations are chosen as the core to discuss the team building and management complexity in incident response capability context.
+\textbf{Applicability to Cybersecurity IR:}
 
-On the other hand, van der Haar defines several specific points to the characteristics of \textit{ad hoc} multidisciplinary emergency management teams\cite{haar2014a}, depicted in Table \ref{tab:haar_characteristics}.
-
-\begin{longtable}[c]{|l|}
-\hline
-\textbf{Team} \\ \hline
-Highly skilled members \\
-A mix of experience and resources \\
-Interdependent \\
-Frequent changes in team composition \\ \hline
-\textbf{Task} \\ \hline
-Urgent, immediate response needed \\
-Unpredictable \\
-Highly consequential \\
-With a clear common goal \\
-In some cases, also training their novice members \\
-Calls for team work \\ \hline
-\caption{Characteristics of ad hoc multidisciplinary emergency
-management teams.}
-\label{tab:haar_characteristics}\\
-\end{longtable}
-
-\section{Team Mental Models (TMM)}
-
-Shared mental models (SMM) or team mental models (TMM) are studied in depth in several field. In one of the earliest works, Cannon-Bowers \textit{et al} TMMs are defined as "as knowledge structures held by members of a team that enable them to form accurate explanations and expectations for the task, and, in turn, to coordinate their actions and adapt their behavior to demands of the task and other team members"\cite{cannon1993a}. On the other hand. Mohammed \textit{et al} provided a simpler definition which focuses on "members being on the 
-same page with respect to what tasks to perform and with whom to coordinate actions"\cite{mohammed2010a}. Another study focusing on the dynamic nature defines the TMM as "a mental representation of the team’s work shared by team members that emerges as they interact in the workplace"\cite{wise2022a}. According to Mathieu \textit{et al}, "the function of shared mental models is to allow team members to draw on their own well-structured knowledge as a basis for selecting actions that are consistent and coordinated with those of their teammates"\cite{mathieu2000a}.
-
-Even though it is not aimed to to redefine the TMM as a part of the research, it is important to focus on the similarities and differences in the definitions to understand the framework. It is necessary to understand TMMs to find a correlation between TMMs and effectiveness. In  the work of Mathieu \textit{et al}, a meta-analysis on the work on TMM/SMM area was conducted. It is found that several TMMs can co-exist in the same group and most commonly used ones are \textit{team} and \textit{task} TMMs. While \textit{task TMM} suggests that "team members hold a common schema regarding their task and the potential role that the broader environment may play", \textit{team TMM} approaches "represent a shared understanding among team members about how they will interact with one another"\cite{mathieu2008a}. Based on this approach, it is found that "team TMMs have a direct impact on performance, in contrast to task TMMs, which evidenced an indirect effect through their effect on processes"\cite{mathieu2000a}.
-
-On the effectiveness of TMMs, several studies found correlation in different levels. A study found that neither task not team TMMs has direct effect on efficiency while the interaction of two provided a positive relationship \cite{smith2005a}. On the other hand, Lim and Klein found "a direct relationship between team mental model similarity and team performance"\cite{lim2006a}.
-
-In order to measure TMMs, two properties of TMMs have been defined: similarity and accuracy. \textit{Similarity} is defined as "the extent to which team members’ mental models are consistent with one another" \cite{mathieu2005a}. While similarity is important, it alone does not guarantee improved performance within a team. Consider a scenario where individual mental models are similar but flawed, leading to incorrect understandings of the task at hand. Imagine a situation where every team member shares the same mistaken conception of their common objective. In such cases, despite the similarity in mental models, the team is unlikely to achieve successful task completion. It's crucial to recognize that mere similarity among mental models is insufficient for achieving desired outcomes. In fact, if team members hold flawed or incorrect beliefs about their collective task, the team's performance will likely suffer. \textit{Accuracy}, on the other hand, is a property "defined by the degree of overlap between trainee mental models and an expert referent
-model", where the expert referent model is an abstract model referring to a known "true state of the world"\cite{edwards2006a}.
-
-Also, the meta-analysis of studies on TMM by Burtscher et al \cite{burtscher2012a} has shown that there is not a standard on measuring TMMs in general. The results can be seen on [Table \ref{table:burtscherTmm}]. The numbers in parenthesises indicates the number of studies related to the type, property, measurement or analysis method.
-
-\begin{landscape}
-\begin{center}
-
-\begin{longtable}{|p{2.8cm}|p{2.6cm}|p{2.5cm}|p{4.8cm}|p{5.6cm}|} \hline
-Name of Cluster & Type of TMM & Property of TMM & Measurement of TMM & Analysis of TMM \\ \hline
-\endfirsthead
-%
-\multicolumn{5}{c}%
-{{\bfseries Table \thetable\ continued from previous page}} \\ \hline
-\endhead
-%
-\multirow{4}{2.4cm}{Student Project Teams}  & Team (3) & Similarity (5) & Likert-type questionnaire (2) & r\textsubscript{wg} (2), Higgins Formula (1) \\
-& Attitudes (2) & & Open-ended questions (2) & Content analysis (1) \\
-& Interaction (2) & & Rating scale (1) & Individual coding system (1) \\
-& Task (1) & & &\\ \hline
-
-\multirow{3}{2cm}{Command and control teams} &  Task (7) & Similarity (10) & Pair-wise comparison ratings (7) &  Pathfinder (4) \\
-& Interaction (3) & Accuracy (5) & Concept mapping (3) & Individual coding system (3) \\
-& Team (3) & & & UCINET (2), Mantel Test (1) \\
-\hline
-
-\multirow{3}{2cm}{Negotiation teams} & Unspecified (4) & & Likert-type questionnaire (3) & Average agreement to scale (3) \\
-& Task (1) & Similarity (4) & Open-ended questions (1) & Content analysis (1) \\
-& Team (1) & & TMM independent variable (2) & Predefined – TMM is IV (2) \\
-\hline
-
-\multirow{5}{2cm}{Business and service teams} & Attitudes (2) & Similarity (5) & Likert-type questionnaire (3) & Coefficient of variation (1) \\
-& Team (2) & & Pair-wise comparison ratings (2) & Average agreement to scale (1) \\
-& Task (2) & & & Multidimensional scaling (1)\\
-& & & & Randomization test (1)\\
-& & & & Average Euclidean distance (1)\\
-\hline
-
-\multirow{4}{2cm}{Action teams} & Task (4) & & Likert-type questionnaire (2) & Phi coefficient (2) \\
-& Interaction (2) & Similarity (6) & Card sorting (3) & Pathfinder (1) \\
-& Team (1) & Accuracy (5) & Pair-wise comparison ratings (1) & Average Euclidean distance (1) \\
-& Unspecified (1) & & Observation (time based) (1) & r\textsubscript{wg} (1), average correlation (1) \\
-\hline
-
-\multirow{5}{2cm}{Summary (only multiple mentions included)} & Task (13) &  & Likert-type questionnaire (10) & Pathfinder (5) \\
-& Team (11) & & Pair-wise comparison ratings (9) & Average agreement to scale (4) \\
-& Interaction (7) & Accuracy (9) & Concept mapping (3) & Individual coding system (3) \\
-& Attitudes (4) & & Open-ended questions (3) & r\textsubscript{wg} (3), Content analysis (2) \\
-& Unspecified (4) & & Card sorting (2) & Average Euclidean distance (2)\\
-\hline
-
-\caption{TMM research meta-analysis results by Burtscher \textit{et al}.}
-\label{table:burtscherTmm}\\
-\end{longtable}
-
-\end{center}
-\end{landscape}
-
-The results demonstrate that there is no standardized method for determining the similarity and accuracy properties. Researchers employed 10 different methods in total to analyze the TMM and 7 different methods to measure it in the 33 papers analyzed. Furthermore, there is no uniformity with regard to the TMM attribute: only 9 studies used an accuracy metric; nearly all studies used a similarity score instead\cite{burtscher2012a}.
-
-Under these circumstances, it is hard to find an example that has been accepted as a \textit{de facto} standard in the field. However, focusing on most common used ones would be helpful in narrowing the scope. This research will focus on similarity and accuracy properties of team and task TMMs. For measuring similarity property, the questionnaire results will be compared against the team members. On the other hand, an expert view is needed to compare the TMM against "true state of the world" in order to measure accuracy. On the work of Resick \textit{et al}, the mental model questionnaire was separately completed by three experienced members of the research team who were familiar with the simulation's functionality and the scoring process. The experts then gathered to discuss any discrepancies, review their scores, and make any necessary adjustments. The three experts' assessments were averaged to create an expert mental model\cite{resick2010a}. On another research in aviation field, 25 PC flight simulator enthusiasts were used to provide the expert reference model\cite{mathieu2005a}.
+Applying TMM concepts to cybersecurity IR necessitates acknowledging the domain's specific characteristics. The highly technical, rapidly evolving, and often ambiguous nature of cyber incidents places unique demands on team cognition. While principles from other high-reliability domains are relevant, future research should continue to investigate how TMMs—including their temporal aspects and complexity—function and can be best supported within the specific socio-technical context of cybersecurity response teams. This study, by examining the impact of a brief training intervention on TMM similarity in an ad hoc setting, contributes to this ongoing investigation, while acknowledging the inherent measurement and contextual limitations.

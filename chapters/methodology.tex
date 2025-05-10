@@ -1,6 +1,6 @@
 \section{Research Design and Exercise Setup}
 
-This study employed a quasi-experimental pre-test/post-test control group design to investigate the impact of a targeted training intervention on the development of Team Mental Models (TMM) within ad hoc cybersecurity incident response (IR) teams. The core hypothesis posits that enhancing TMM similarity and accuracy through training can improve IR team processes and performance, drawing upon established links between shared mental models and team effectiveness \cite{cannon1993a}, \cite{mathieu2000a}, \cite{dechurch2010a}.
+This study employed a quasi-experimental pre-test/post-test control group design to investigate the impact of a targeted training intervention on the development of Team Mental Models (TMM) within \textit{ad hoc} cybersecurity incident response (IR) teams. The core hypothesis posits that enhancing TMM similarity and accuracy through training can improve IR team processes and performance, drawing upon established links between shared mental models and team effectiveness \cite{cannon1993a}, \cite{mathieu2000a}, \cite{dechurch2010a}.
 
 The experimental setup involved two distinct teams, designated Team A (Control Group) and Team B (Experimental Group), participating in a simulated IR tabletop exercise. The use of tabletop exercises provides a controlled yet realistic environment to observe team dynamics and decision-making processes in response to simulated cybersecurity incidents, a common approach in IR training and research \cite{steinke2015a}.
 
@@ -16,9 +16,15 @@ The exercise followed a structured sequence:
     \item \textbf{Post-Training Scenario (Scenario B):} Both teams independently participated in a second, distinct tabletop scenario. This phase measured TMM similarity and accuracy after the intervention, allowing for assessment of training impact.
 \end{enumerate}
 
+\todo{Should I share the actual training content? Or at least some brief description?}
+
 This pre-post design with a control group allows for comparison of changes within each team (pre vs. post) and between the teams (experimental vs. control), helping to isolate the specific effect of the TMM-focused training intervention \cite{lim2006a}. The use of two different scenarios (A and B) aimed to mitigate learning effects specific to a single scenario, although potential differences in scenario difficulty remain a consideration.
 
+\todo{Add scenarios here}
+
 \section{Measurement of Team Mental Models (TMM)}
+
+\todo{To be written from scratch based on new stats, ANOVA and t-tests. Please ignore the rest}
 
 Measuring the complex construct of TMM requires a multi-faceted approach, as recommended by measurement literature \cite{wildman2014a}, \cite{cooke2000a}. This study employed distinct methods to capture both the \textbf{similarity} (convergence of understanding among team members) and \textbf{accuracy} (correspondence of team understanding with expert knowledge) of TMMs, leveraging the data collected during the pre- and post-training tabletop exercises.
 
@@ -38,15 +44,34 @@ Using these three distinct metrics provides a triangulated assessment of TMM sim
 
 \subsection{TMM Accuracy Metric}
 
-TMM accuracy was assessed through:
+To address Sub-Research Question 2 (SRQ2), which investigates the degree to which TMM-specific training improves the accuracy of team mental models, a method was needed to assess the alignment between the team leaders' understanding of the incident scenarios and an objective representation of those scenarios. TMM accuracy, as defined in the literature, refers to the correspondence between a team's shared mental model and an expert or objectively correct model of the task or situation \cite{mathieu2000a, cannon1993a}. Our approach aims to directly operationalize this definition within the specific context of the experimental scenarios.
+
+The primary data source available for this assessment consisted of the incident reports written by the team leaders following each scenario (four reports in total: Team A/Scenario A, Team A/Scenario B, Team B/Scenario A, Team B/Scenario B). While expert ratings are a common method for assessing accuracy, preliminary review suggested potential variability and limitations in the quality and detail of the leader reports. Relying solely on holistic expert ratings of these reports risked conflating the accuracy of the leader's underlying mental model with the quality or clarity of their written communication.
+
+Therefore, an alternative approach focusing on structured content analysis against a defined standard was adopted. This method aligns with the recognized heterogeneity in TMM measurement approaches documented in the literature \cite{burtscher2012a}, where methods range from questionnaires and concept maps to various forms of rating and coding. Our approach involved two key components:
+
+\begin{enumerate}
+    \item \textbf{Gold Standard Model Development:} For each scenario (A and B), a "Gold Standard Model" was constructed. This model synthesized the objective details presented in the scenario descriptions and injects, along with the key expected actions and interpretations outlined in the corresponding response plans. This Gold Standard served as the benchmark representing a correct and comprehensive understanding of each specific incident scenario. This addresses the challenge noted in the literature regarding the difficulty of defining a universal "expert model" for complex tasks (cf. Section~3.5.1) by establishing a clear, relevant, and objective benchmark specific to the controlled task context of this study.
+
+    \item \textbf{Custom Accuracy Checklist Creation:} Based directly on the Gold Standard Models, specific checklists were developed for each scenario (Checklist A and Checklist B). These checklists consist of 10 key items per scenario, focusing on the presence and correctness of critical factual elements, required decisions, expected actions, or crucial interpretations within the team leader reports. Items were designed to be verifiable directly from the report content (e.g., "Correctly identifies the initial vector?", "Mentions compromise of the hypervisor?", "Recommends isolation of affected systems?"). This structured checklist serves as a form of criterion-referenced assessment based on the behavioral output (the report).
+\end{enumerate}
+
+\textbf{Justification for the Chosen Method:}
+
+This Gold Standard Model and custom checklist approach was selected for several reasons:
 
 \begin{itemize}
-    \item \textbf{Expert Evaluation of Incident Reports:} Incident reports generated by team leaders were evaluated by SMEs using a rubric with predefined criteria. SMEs were blinded to team identity and time point. Average ratings served as the TMM accuracy score \cite{lim2006a}.
+    \item \textbf{Direct Operationalization of Accuracy:} By comparing report content against specific items derived from the objective scenario details (the Gold Standard), this method directly operationalizes the theoretical definition of TMM accuracy as correspondence to an objective standard \cite{mathieu2000a, cannon1993a}.
+    \item \textbf{Focus on Verifiable Content:} The checklist targets specific, verifiable content elements within the reports, focusing on evidence of understanding related to key scenario facts and expected actions. This reduces reliance on subjective interpretations or potentially noisy holistic ratings, and minimizes the confounding influence of writing proficiency or report structure.
+    \item \textbf{Structured Content Analysis:} The method represents a form of structured content analysis, a valid approach within the diverse landscape of TMM measurement techniques \cite{burtscher2012a}. It provides a systematic way to quantify alignment with predefined criteria.
+    \item \textbf{Increased Objectivity and Consistency:} The checklist provides a structured framework for evaluation, enhancing the consistency and potential objectivity of the assessment compared to more subjective holistic ratings, particularly given the resource constraints typical of a Master's thesis.
+    \item \textbf{Feasibility and Pragmatism:} The method leverages the available team leader reports effectively, providing a feasible and pragmatic means to quantify accuracy despite potential limitations in report quality and without requiring extensive external expert calibration.
+    \item \textbf{Robustness to Report Quality Issues:} While acknowledging that the assessment relies on the reports containing sufficient substance to address the checklist items, this content-focused approach is considered more robust against variations in writing style and completeness than holistic evaluations.
 \end{itemize}
 
-Measuring both similarity and accuracy provides a more complete understanding of TMM development \cite{mathieu2000a}.
+The resulting quantitative scores from applying these checklists to the four leader reports provide a measure of TMM accuracy that can be analyzed using the Difference-in-Differences (DiD) framework outlined previously, allowing for a comparison of accuracy changes between the experimental and control groups following their respective training interventions.
 
-\todo{Here we can use a checklist for scoring for alignment of reports and the scenario}
+Measuring both similarity and accuracy provides a more complete understanding of TMM development \cite{mathieu2000a}.
 
 \section{Data Analysis Methods}
 

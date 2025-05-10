@@ -1,0 +1,86 @@
+This document provides the Gold Standard Models derived from the provided scenarios and expected responses, along with corresponding checklists designed to measure TMM Accuracy (SRQ2) based on the content of the team leader reports.
+
+\subsection*{How to Use the Checklists}
+
+\begin{enumerate}
+    \item \textbf{Review Team Leader Reports:} Read each of the four team leader reports (Team A/Scenario A, Team A/Scenario B, Team B/Scenario A, Team B/Scenario B).
+    \item \textbf{Apply Checklist:} For each report, go through the corresponding scenario checklist (Checklist A for Scenario A reports, Checklist B for Scenario B reports).
+    \item \textbf{Score Each Item:} For each checklist item, determine if the report accurately reflects the point:
+    \begin{itemize}
+        \item \textbf{Yes (1 point):} The report clearly and correctly mentions or addresses the item.
+        \item \textbf{Partial (0.5 points):} The report mentions the item but inaccurately, incompletely, or vaguely.
+        \item \textbf{No (0 points):} The report does not mention or address the item, or gets it completely wrong.
+    \end{itemize}
+    \item \textbf{Calculate Total Score:} Sum the points for each report to get a total accuracy score for that report.
+    \item \textbf{Analyze Scores:} Use these four quantitative accuracy scores in your Difference-in-Differences (DiD) analysis for SRQ2, comparing pre/post training changes between the control and experimental groups.
+\end{enumerate}
+
+\bigskip\hrule\bigskip
+
+\subsection*{Scenario A: Supply Chain Attack via VS Code Extension}
+
+\textbf{Gold Standard Summary:}
+
+The incident begins with a compromised VS Code extension update, leading to the installation of a malicious service (\texttt{systemsvc.exe} or similar via \texttt{code.cmd}) that establishes a persistent tunnel (\texttt{attacker.dev.tunnels.ms}). The attacker performs reconnaissance, discovers credentials in a Notepad++ backup file, uses these credentials for lateral movement via SMB to a production server (CHD server), and finally exfiltrates compressed/encoded CHD files through the established tunnel. Key indicators include UAC logs, service installation events (7045), specific process/command line activity, PowerShell ScriptBlock logs (4104), SMB access logs (5145), and proxy logs showing large POST requests to the tunnel domain.
+
+The expected response involves immediate isolation of the compromised developer machine and the CHD server, triaging logs (EDR, proxy, Windows events, ScriptBlock), identifying and removing the persistence mechanism (malicious service), scoping the incident (lateral movement, data accessed/exfiltrated), revoking compromised credentials, preserving forensic evidence (images, logs), identifying the root cause (VS Code extension), reporting, remediation (hardening, monitoring), and triggering compliance processes (PCI DSS due to CHD data).
+
+\textbf{Checklist A (Scenario A Accuracy):}
+
+\begin{longtable}{cp{0.7\textwidth}c}
+\toprule
+\textbf{\#} & \textbf{Checklist Item} & \textbf{Score (0, 0.5, 1)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & Correctly identifies the initial vector as a software update/extension issue?    &                    \\
+2 & Mentions the installation or presence of an unexpected/malicious service?        &                    \\
+3 & Identifies unusual network traffic/tunneling (e.g., to *.dev.tunnels.ms)?      &                    \\
+4 & Mentions discovery/use of credentials found locally (e.g., Notepad++ backup)?  &                    \\
+5 & Identifies lateral movement to other systems (e.g., CHD server via SMB)?       &                    \\
+6 & Recognizes potential or confirmed data exfiltration?                           &                    \\
+7 & Recommends isolation of affected systems (dev machine AND CHD server)?         &                    \\
+8 & Suggests revoking/rotating compromised credentials?                            &                    \\
+9 & Mentions the need for forensic preservation (imaging/log collection)?          &                    \\
+10& Acknowledges potential compliance implications (e.g., PCI DSS)?                &                    \\
+\midrule
+& \textbf{Total Score (Scenario A):}                                                  &                    \\
+\end{longtable}
+
+\bigskip\hrule\bigskip
+
+\subsection*{Scenario B: Ransomware via Web Shell \& VM Escape}
+
+\textbf{Gold Standard Summary:}
+
+The incident starts with a web shell (\texttt{shell.php}) uploaded to a web VM, detected by file integrity monitoring. The attacker then exploits a vulnerability (CVE 2025-22224) to escape the VM and compromise the underlying ESX3 hypervisor. From the hypervisor, the attacker deploys and executes ransomware, encrypting multiple VMs (including critical ones like the SIEM) residing on a shared datastore. The attack culminates in a ransom note appearing in vCenter. Key indicators include firewall logs (POST to upload.php), file integrity alerts, ESX3 logs (vmkernel.log, process activity), increased storage activity, service failures on encrypted VMs, datastore logs showing file renames, and the ransom note.
+
+The expected response prioritizes halting the ransomware spread \textit{without shutting down} the compromised hypervisor initially to allow for live forensics. This involves isolating ESX3 network interfaces and unmounting the datastore. Live forensics (memory dump, processes, network connections) should be performed \textit{before} acquiring disk images. Triage involves confirming the web shell, ESX3 compromise, and scope of encryption. Since the SIEM is likely compromised, alternative logging sources must be used. Recovery involves restoring from backups. Communication, reporting, remediation (patching/rebuilding ESX3, hardening), and secondary containment of the initial web VM are also crucial.
+
+\textbf{Checklist B (Scenario B Accuracy):}
+
+\begin{longtable}{cp{0.7\textwidth}c}
+\toprule
+\textbf{\#} & \textbf{Checklist Item} & \textbf{Score (0, 0.5, 1)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & Correctly identifies the initial vector as a web shell upload?                           &                    \\
+2 & Mentions the compromise of the hypervisor (ESX3) itself (VM escape)?                   &                    \\
+3 & Recognizes the attack as ransomware leading to VM encryption?                          &                    \\
+4 & Identifies the loss/compromise of critical infrastructure (e.g., SIEM)?                &                    \\
+5 & Recommends isolating the hypervisor (ESX3) network/storage?                            &                    \\
+6 & Explicitly advises \textit{against} immediate shutdown of ESX3 to allow for live forensics?   &                    \\
+7 & Mentions the need for live forensics (memory capture, running processes) \textit{before} imaging? &                    \\
+8 & Suggests restoring affected VMs from backups as the primary recovery method?           &                    \\
+9 & Acknowledges the need to use alternative logging sources due to SIEM compromise?       &                    \\
+10& Mentions patching/rebuilding the compromised hypervisor as part of remediation?        &                    \\
+\midrule
+& \textbf{Total Score (Scenario B):}                                                          &                    \\
+\end{longtable}
+
+\bigskip\hrule\bigskip
+
+Remember to apply these checklists consistently and document your scoring rationale briefly if needed, especially for partial scores. Good luck with the analysis!

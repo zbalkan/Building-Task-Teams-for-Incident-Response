@@ -1,6 +1,6 @@
 \section{Overview of Analysis Approach}
 
-This study employed a difference-in-differences (DiD) analytical framework to assess the impact of TMM-specific training on team mental model development in ad hoc cybersecurity incident response teams. As outlined in the methodology, the analysis focused on comparing changes in TMM similarity metrics between Team A (Control) and Team B (Experimental) from pre-training (Scenario A) to post-training (Scenario B).
+This study employed a difference-in-differences (DiD) analytical framework to assess the impact of TMM-specific training on team mental model development in \textit{ad hoc} cybersecurity incident response teams. As outlined in the methodology, the analysis focused on comparing changes in TMM similarity metrics between Team A (Control) and Team B (Experimental) from pre-training (Scenario A) to post-training (Scenario B).
 
 Given the small sample size (N=2 teams), the analysis prioritized descriptive statistics, effect size estimation, and visualization over traditional null hypothesis significance testing. This approach aligns with methodological recommendations for small-N designs in team research \cite{normand2016a, shadish2008a}.
 
@@ -29,19 +29,23 @@ The baseline comparison reveals that both teams started with similar levels of w
 
 Following the intervention phase, both teams participated in Scenario B, allowing for assessment of within-team changes in TMM similarity metrics. Table \ref{tab:within_team_changes} presents the post-training metrics and calculated changes for each team.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{Post-Training (Scenario B) TMM Similarity Metrics and Within-Team Changes}
 \label{tab:within_team_changes}
+\begin{adjustbox}{width=\textwidth}
 \begin{tabular}{lcccc}
-\hline
-\textbf{Metric} & \textbf{Team A Post} & \textbf{Team A Change} & \textbf{Team B Post} & \textbf{Team B Change} \\
-\hline
-rwg\_avg & 0.486 & +0.248 & 0.322 & +0.080 \\
-mc\_agreement & 0.282 & +0.018 & 0.230 & -0.140 \\
-sbert\_similarity & 0.448 & -0.028 & 0.471 & +0.012 \\
-\hline
+\toprule
+\textbf{Metric} &
+\textbf{Team A Post} & \textbf{$\Delta$ Team A} &
+\textbf{Team B Post} & \textbf{$\Delta$ Team B} \\
+\midrule
+rwg\_avg          & 0.486 & +0.248 & 0.322 & +0.080 \\
+mc\_agreement     & 0.282 & +0.018 & 0.230 & $-$0.140 \\
+sbert\_similarity & 0.448 & $-$0.028 & 0.471 & +0.012 \\
+\bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 The within-team changes reveal several unexpected patterns:
@@ -60,19 +64,24 @@ These patterns suggest that the control group (Team A) experienced more positive
 
 The core analytical approach in this study is the difference-in-differences (DiD) method, which quantifies the relative effect of the experimental intervention by comparing the change in Team B to the change in Team A. Table \ref{tab:did_analysis} presents the DiD values for each TMM similarity metric.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{Difference-in-Differences (DiD) Analysis Results}
 \label{tab:did_analysis}
+\begin{adjustbox}{width=\textwidth}
 \begin{tabular}{lccccc}
-\hline
-\textbf{Metric} & \textbf{Team A Change} & \textbf{Team B Change} & \textbf{DiD (B-A)} & \textbf{Effect Size (Cohen's d)} & \textbf{Magnitude} \\
-\hline
-rwg\_avg & +0.248 & +0.080 & -0.168 & -0.839 & Large \\
-mc\_agreement & +0.018 & -0.140 & -0.159 & -0.795 & Medium \\
-sbert\_similarity & -0.028 & +0.012 & +0.040 & +0.405 & Small \\
-\hline
+\toprule
+\textbf{Metric} &
+\textbf{$\Delta$ Team A} & \textbf{$\Delta$ Team B} &
+\textbf{DiD (B$-$A)} & \textbf{Effect Size (Cohen's $d$)} &
+\textbf{Magnitude} \\
+\midrule
+rwg\_avg          & +0.248 & +0.080 & $-$0.168 & $-$0.839 & Large \\
+mc\_agreement     & +0.018 & $-$0.140 & $-$0.159 & $-$0.795 & Medium \\
+sbert\_similarity & $-$0.028 & +0.012 & +0.040 & +0.405 & Small \\
+\bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 The DiD analysis reveals that:
@@ -122,6 +131,8 @@ The control group may have been motivated to perform better due to awareness of 
 
 \section{Summary of Results}
 
-The quantitative analysis of TMM similarity metrics does not support the hypothesis that targeted TMM training improves shared understanding in ad hoc cybersecurity incident response teams more effectively than general security training. In fact, the control group showed greater improvements in two of three metrics. These findings highlight the complexity of developing team mental models in ad hoc teams and suggest that the relationship between TMM training and team effectiveness in cybersecurity incident response contexts may be more nuanced than initially theorized.
+The quantitative analysis of TMM similarity metrics does not support the hypothesis that targeted TMM training improves shared understanding in \textit{ad hoc} cybersecurity incident response teams more effectively than general security training. In fact, the control group showed greater improvements in two of three metrics. These findings highlight the complexity of developing team mental models in \textit{ad hoc} teams and suggest that the relationship between TMM training and team effectiveness in cybersecurity incident response contexts may be more nuanced than initially theorized.
 
-The results underscore the importance of considering context-specific factors in TMM development and the need for refined measurement approaches and training designs tailored to the unique characteristics of ad hoc incident response teams.
+The results underscore the importance of considering context-specific factors in TMM development and the need for refined measurement approaches and training designs tailored to the unique characteristics of \textit{ad hoc} incident response teams.
+
+\todo{We are failing to provide a correlation. It is mostly because of the second team that was not that interested in the exercise at all. You cannot force people to play!}

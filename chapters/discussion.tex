@@ -1,27 +1,45 @@
-Several factors may explain these unexpected findings:
+\todo{I wrote my discussion points as a list of items, and asked for ChatGPT's help to rewrite it in a more formal way. Not sure this is a proper discussion section}
 
-\section{Measurement Sensitivity Issues}
+\section{Study aim and theoretical framing}
 
-The relatively low baseline rwg values (< 0.25) for both teams suggest potential issues with the reliability of the Likert-scale items or genuine lack of initial consensus \cite{lebreton2008a}. Similarly, the limited variance in SBERT similarity scores (all between 0.44-0.48) may indicate insufficient sensitivity for detecting nuanced changes in shared understanding.
+This study set out to determine whether a brief, fifteen-minute Team Mental Model (TMM) intervention could improve two facets of team cognition in ad hoc incident-response cells: the similarity of members’ mental models (SRQ1) and the accuracy of those models when judged against task demands (SRQ2). The intervention consisted of cross-training and a strategy briefing for the experimental group, whereas the control group received a routine security-hygiene refresher. Although the exercise design drew on well-established principles from both TMM and task teams research, the quantitative outcomes did not confirm the expected benefits.
 
-\section{Training Implementation Factors}
+\section{Effects on Team Mental-Model similarity (SRQ1)}
 
-The brief nature of the training intervention may have been insufficient to induce substantial changes in complex cognitive structures like TMMs \cite{salas2007a}. Additionally, the TMM-specific training may have introduced temporary cognitive overload for Team B participants, disrupting their established coordination patterns rather than enhancing them.
+Analysis of the nine-item Likert instrument and of free-text SBERT cohesion scores yielded no statistically significant interaction effects attributable to the TMM briefing. Paired-samples and independent-samples \(t\)-tests for Questions 1 and 4, which tap the perception layer of SA, showed no systematic gains in the experimental group, and Repeated-Measures ANOVA on the full item set likewise failed to reveal a group-by-time effect. The Wilcoxon tests applied to within-group cohesion changes and the Mann-Whitney comparison of change scores between groups also remained non-significant. Taken together, these converging null findings indicate that the short briefing did not measurably align how team members conceptualized the incident.
 
-\section{Scenario Differences}
+\section{Effects on Team Mental-Model accuracy (SRQ2)}
 
-Potential differences in difficulty or knowledge requirements between Scenarios A and B may have disproportionately affected one team, masking or confounding training effects.
+The intervention produced a modest descriptive improvement in checklist accuracy—Team B’s score rose by one point while Team A’s fell by half a point—but the Difference-in-Differences estimate did not cross the conventional \(p < .05\) threshold. As a result the data do not support the claim that fifteen minutes of cross-training can materially sharpen a team’s collective grasp of incident facts or required actions.
 
-\section{Small Sample Size Limitations}
+\section{Implementation constraints}
 
-With only two teams, random variation in team composition, dynamics, or individual differences could substantially impact results, overwhelming any true training effects \cite{button2013a}. Unobserved differences between Teams A and B may have influenced their response to training and performance in the scenarios.
+All exercise artifacts were in English and none of the eighteen participants were native speakers. Informal queries during the session revealed misunderstandings of both scenario cues and questionnaire wording, suggesting that language burden diluted any training signal. The reporting template itself was lengthy and non-intuitive; several participants skipped fields or requested real-time clarification. A concise form and a short pre-exercise tutorial could reduce cognitive load and missing data. Because outcome measurement relied on self-completed reports, behaviors that observers noted in real time were not always captured, underscoring the need for future studies to integrate trained raters armed with behaviorally anchored check-lists.
 
-\section{Methodological Considerations}
+\section{Scenario imbalance}
 
-The control group may have been motivated to perform better due to awareness of being in a study (Hawthorne effect). Additionally, Team B's higher baseline mc\_agreement score may have naturally regressed downward in the second measurement, independent of any training effect.
+Scenario A offered a live log view that scaffolded timeline reconstruction, whereas Scenario B omitted this aid and included fewer hints, imposing greater cognitive demand. Such asymmetry risks ceiling effects in one condition and floor effects in the other, thereby obscuring treatment differences. Independent pilot testing and iterative adjustment of scenario difficulty would help equalize cognitive load across conditions and yield cleaner contrasts.
 
-\section{Summary of Results}
+\section{Team composition and session timing}
 
-The quantitative analysis of TMM similarity metrics does not support the hypothesis that targeted TMM training improves shared understanding in \textit{ad hoc} cybersecurity incident response teams more effectively than general security training. In fact, the control group showed greater improvements in two of three metrics. These findings highlight the complexity of developing team mental models in \textit{ad hoc} teams and suggest that the relationship between TMM training and team effectiveness in cybersecurity incident response contexts may be more nuanced than initially theorized.
+Random assignment did not eliminate expertise asymmetry: the control-team leader had prior penetration-testing and incident-response experience, while the experimental-team leader had little relevant background and, according to facilitator notes, did not apply the newly taught techniques. In addition, Team B executed its scenario late in the afternoon, when observable signs of fatigue emerged. These factors compromised internal validity and attenuated the potency of the experimental manipulation.
 
-The results underscore the importance of considering context-specific factors in TMM development and the need for refined measurement approaches and training designs tailored to the unique characteristics of \textit{ad hoc} incident response teams.
+\section{Situational-awareness lens on the pattern}
+
+Endsley’s three-level SA framework clarifies the asymmetric outcome. Questions 1 and 4 target Level 1 perception, Questions 2 and 6 tap Level 2 comprehension and rudimentary projection, while the free-text question spans all SA levels. The only consistent descriptive gain surfaced at the factual-perception layer: participants in the experimental group recalled isolated incident indicators slightly better, but that gain did not propagate upward to shared comprehension or coordinated projection. In other words, the intervention bolstered what teams noticed yet failed to transform that noticing into a convergent understanding of what the cues meant or what would happen next.
+
+\section{Methodological limitations}
+
+The sample of eighteen individuals and two team-level checklists yielded less than forty per cent power to detect moderate effects, raising the risk of Type II error. Mono-method bias persists because the Likert items were purpose-built and lack external validation, and language dependence further limits generalisability. These constraints counsel caution in extrapolating conclusions beyond the present setting.
+
+\section{Practical implications}
+
+Even a micro-intervention can nudge factual recall upward, but achieving genuine mental-model convergence appears to require more extensive practice, structured debriefing, or guided role rotation. Organizations that routinely assemble temporary incident-response cells should therefore pair short briefings with observer-based feedback loops if the goal is to forge a common cognitive picture rather than merely improve individual fact retention.
+
+\section{Directions for further inquiry}
+
+Future work should employ larger samples, balanced scenarios, and multi-method assessments that fuse questionnaires with behavioral observation and communication analysis. Longitudinal follow-up would clarify whether brief gains in perception decay or consolidate, and rigorous treatment-fidelity checks will be essential when team leaders are expected to model the trained techniques.
+
+\section{Summary}
+
+The brief TMM intervention produced a small, practice-adjusted rise in factual accuracy but no measurable improvement in mental-model similarity. Language burden, report complexity, scenario imbalance, leader experience disparities, and session-timing fatigue likely diffused potential benefits. Addressing these factors through streamlined instruments, balanced scenarios, observer-based metrics, and stronger treatment fidelity will be key to revealing the true value of TMM briefings in incident-response task teams.

@@ -4,6 +4,12 @@ This study employed a quasi-experimental pre-test/post-test control group design
 
 The experimental setup involved two distinct teams, designated Team A (Control Group) and Team B (Experimental Group), participating in a simulated IR tabletop exercise. The use of tabletop exercises provides a controlled yet realistic environment to observe team dynamics and decision-making processes in response to simulated cybersecurity incidents, a common approach in IR training and research \cite{steinke2015a}.
 
+This pre-post design with a control group allows for comparison of changes within each team (pre vs. post) and between the teams (experimental vs. control), helping to isolate the specific effect of the TMM-focused training intervention \cite{lim2006a}. The use of two different scenarios (A and B) aimed to mitigate learning effects specific to a single scenario, although potential differences in scenario difficulty remain a consideration.
+
+Each team consisted of 9 people, and one of them were the team leader as incident commander. Team leaders are not elected but assigned by the seniority -department managers. The exercise is executed in English language. 
+
+In order to let the participants focus on the exercise, the exercise held in a location out of office building but close to it. No laptops were allowed to prevent distraction, except for the presentation laptop facilitator used to present. Each team member signed the consent form for individual consent, provided both in English and Estonian language (see Appendix \ref{appendix:consent_ee} and \ref{appendix:consent_en}). A separate form is signed by a company official to allow usage of this exercise as an academic material  (see Appendix \ref{appendix:consent_org}). Control group started at 09.30 and finished around 12.30, while experimental group started at 14.00 and finished round 17.00. The team leaders were given the incident response playbooks, and related policies printed out.
+
 The exercise followed a structured sequence:
 
 \begin{enumerate}
@@ -11,20 +17,37 @@ The exercise followed a structured sequence:
     \item \textbf{Intervention Phase:} Following Scenario A, a break was provided. During this break:
     \begin{itemize}
         \item \textbf{Team A (Control Group):} Received a pseudo-training session focused on general security hygiene principles, unrelated to TMM development. This controlled for potential Hawthorne effects or the simple effect of receiving any training.
-        \item \textbf{Team B (Experimental Group):} Received a targeted training intervention specifically designed to enhance TMM development. This training provided explicit methods and strategies for teams to build shared understanding regarding task requirements, team roles, situational awareness, and communication protocols, consistent with principles of team training aimed at improving cognitive states \cite{marks2000a}, \cite{salas2007a}, \cite{gorman2010a}.
+        \item \textbf{Team B (Experimental Group):} Received a targeted training intervention specifically designed to enhance TMM development. This training provided explicit methods and strategies for teams to build shared understanding regarding task requirements, team roles, situational awareness, and communication protocols, consistent with principles of team training aimed at improving cognitive states \cite{marks2000a}, \cite{salas2007a}, \cite{gorman2010a}. \todo{Cite strategies from "3.4 Strategies for Developing Team Mental Models" while explaining the training}
     \end{itemize}
     \item \textbf{Post-Training Scenario (Scenario B):} Both teams independently participated in a second, distinct tabletop scenario. This phase measured TMM similarity and accuracy after the intervention, allowing for assessment of training impact.
 \end{enumerate}
 
-\todo{Should I share the actual training content? Or at least some brief description?}
-
-This pre-post design with a control group allows for comparison of changes within each team (pre vs. post) and between the teams (experimental vs. control), helping to isolate the specific effect of the TMM-focused training intervention \cite{lim2006a}. The use of two different scenarios (A and B) aimed to mitigate learning effects specific to a single scenario, although potential differences in scenario difficulty remain a consideration.
-
-The control group had the basic training reminding the team where the current policies are located, how can we access them, and basic reminders from end user code of conduct document. On the other hand, the experimental team has given a briefing on what a mental model is and what kind of tools they can use.
-
 \subsection{Scenarios}
 
-\todo{Add scenarios here}
+\paragraph{Scenario A}
+
+The scenario A is a data breach scenario based on an initial vector provided by a human error. In order to provide a simulated environment, the attack is tested on a lab environment and actual logs are generated. Then, the user name, host name, IP addresses and similar details are replaced with the scenario-related information. Logs are provided in a single HTML-page (see Figure \ref{fig:simulation-logs}) that imitates a SIEM interface.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/simulation-logs.png}
+    \caption{A screenshot of the simulated SIEM dashboard showing remote tunnel installation log}
+    \label{fig:simulation-logs}
+\end{figure}
+
+The attacker manages to exfiltrate cardholder data (CHD) from the company. "At a minimum, cardholder data consists of the full PAN. Cardholder data may also appear in the form of the full PAN plus any of the following: cardholder name, expiration date and/or service code.", \cite{pciglossary}, while PAN is an "[a]cronym for “primary account number.” Unique payment card number (credit, debit, or prepaid cards, etc.) that identifies the issuer and the cardholder account".
+
+The incident begins with a compromised VS Code (an integrated development environment (IDE)) extension update, leading to the installation of a malicious service that establishes a persistent tunnel using VS Code's Remote Tunnels feature. The attacker performs initial reconnaissance; current user, environment variables, computer information, network information, and checks for known folders for possible sensitive data. Attacker then discovers basic information in the developer's source code and configurations about names and addresses of servers in the network. Afterwards, attacker finds credentials in a Notepad++ (an open source text editor) backup file, uses these credentials for accessing to a production server using file shares user has access to, downloads and compresses the files, and finally exfiltrates cardholder data files through the established tunnel. Key indicators include Windows event logs on privileged service call and process creation (\texttt{Security-4673} and \texttt{Security-4688}, \texttt{Sysmon-1}), service installation (\texttt{System-7045}), specific process/command line activity (\texttt{Security-4688}, \texttt{Sysmon-1}), PowerShell ScriptBlock logs (\texttt{PowerShell-4104}), and firewall logs showing large POST requests to the tunnel domain.
+
+The expected response involves immediate isolation of the compromised developer machine and the server, triaging the incident by reviewing logs (EDR, firewall, SIEM), identifying and removing the persistence mechanism (malicious service), scoping the incident (data accessed/exfiltrated), revoking compromised credentials, preserving forensic evidence (images, logs), identifying the root cause (VS Code extension), reporting, remediation (hardening, monitoring), and triggering compliance processes (PCI DSS due to cardholder data).
+
+\paragraph{Scenario B}
+
+Scenario B is based on a real-life incident which has a great writeup written by a security company \cite{sygnia2025}. It consists of a ransomware attack chaining several vulnerabilities on VMware and ESX platform. For this scenario, no logs are provided as SIEM server is also encrypted, making it significantly harder than Scenario A. The team had to work together to create a timeline of incidents and mental model with no visual helpers.
+
+The incident starts with a web shell (\texttt{shell.php}) uploaded to a web VM, detected by file integrity monitoring. The attacker then exploits a vulnerability (CVE 2025-22224) to escape the VM and compromise the underlying hypervisor. From the hypervisor, the attacker deploys and executes ransomware, encrypting multiple VMs (including critical ones like the SIEM) residing on a shared datastore. The attack culminates in a ransom note appearing in vCenter. Key indicators include firewall logs (POST to \texttt{upload.php}), file integrity alerts, ESX host logs (\texttt{vmkernel.log}, process activity), increased storage activity, service failures on encrypted VMs, datastore logs showing file renames, and the ransom note.
+
+The expected response prioritizes halting the ransomware spread \textit{without shutting down} the compromised hypervisor initially to allow for live forensics. This involves isolating ESX host network interfaces and unmounting the datastore. Live forensics (memory dump, processes, network connections) should be performed \textit{before} acquiring disk images. Triage involves confirming the web shell, ESX host compromise, and scope of encryption. Since the SIEM is likely compromised, alternative logging sources must be used. Recovery involves restoring from backups. Communication, reporting, remediation (patching/rebuilding ESX host, hardening), and secondary containment of the initial web VM are also crucial.
 
 \section{Measurement of Team Mental Models (TMM)}
 

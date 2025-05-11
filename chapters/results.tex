@@ -1,0 +1,313 @@
+The first subsection employs t-tests and ANOVA to compare within-group and inter-group result similarities to assess Sub-Research Question (SRQ) 1. It is tested if the team intervention via team training improved TMM similarity within the experimental group. The similarity results are going to be compared between control group and experimental group for pre and post-training setups.
+
+The second section addresses SRQ 2, examining whether the TMM-specific training intervention led to a greater improvement in Team Mental Model (TMM) accuracy compared to the general security training. TMM accuracy was measured using the custom checklists derived from the Gold Standard Models for each scenario, applied to the team leader reports. Scores represent the number of key elements correctly identified or addressed out of a possible 10 for each scenario.
+
+\section{Similarity}
+
+In similarity tests, we used two approaches for two different kind of questions. First, the Likert scale questions are analyzed via JASP for t-test and ANOVA calculation. The second section is about the free-text similarity in reports. For this calculation we used Python code and SBERT.
+
+\subsection{Likert scale questions}
+
+\subsubsection{t-tests}
+
+The paired samples t-tests, given in Table \ref{tab:paired_t_tests}, revealed diverse patterns of change in participant scores across the training period. Notably, Questions 1d, 1e, 2a, and 2b showed statistically significant declines post-training, with large to very large effect sizes (Cohen’s $d$ = 0.95 to 2.28), suggesting meaningful performance deterioration on those items. These findings warrant careful attention, as they may reflect unintended consequences of the intervention, measurement artifacts, or topic-specific challenges.
+
+Encouragingly, several items showed positive trends, even if not statistically significant. Question 1b, for instance, showed a moderate improvement ($t(16) = 1.692$, $p = 0.110$, $d = -0.827$), and 1a and 6b showed small non-significant gains, with effects in the expected direction. While these did not reach the conventional $p < 0.05$ threshold, their effect sizes and direction suggest potential for improvement with a larger sample or adjusted training content.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Paired Samples T-Test Results Across All Questions}
+    \label{tab:paired_t_tests}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{c c c c c c p{8cm}}
+        \toprule
+        \textbf{Question} & \textbf{t} & \textbf{df} & \textbf{p} & \textbf{Cohen's d} & \textbf{95\% CI (d)} & \textbf{Interpretation} \\
+        \midrule
+        1a & 0.212 & 15 & 0.835 & -0.438 & [-1.369, 0.494] & Small increase post-training; not statistically significant. \\
+        1b & 1.692 & 16 & 0.110 & -0.827 & [-1.861, 0.208] & Moderate improvement; $p > 0.05$, CI includes 0. \\
+        1c & -0.270 & 17 & 0.790 & 0.127 & [-0.784, 1.038] & Small decrease; not significant. \\
+        1d & -3.557 & 17 & 0.002 & 1.498 & [0.559, 2.437] & Significant decline post-training. Large effect. \\
+        1e & -3.439 & 17 & 0.003 & 1.448 & [0.519, 2.376] & Significant decline. Large effect. \\
+        2a & -5.477 & 15 & $< .001$ & 2.280 & [1.191, 3.369] & Strong significant decline. Very large effect. \\
+        2b & -2.266 & 16 & 0.038 & 0.945 & [0.051, 1.838] & Statistically significant decline. Large effect. \\
+        2c & -1.683 & 16 & 0.112 & 0.702 & [-0.180, 1.585] & Moderate decline; not statistically significant. \\
+        6a & -1.417 & 16 & 0.176 & 0.591 & [-0.290, 1.472] & Moderate decline; not statistically significant. \\
+        6b & 0.436 & 16 & 0.668 & -0.182 & [-1.063, 0.698] & Small non-significant improvement. \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+Presented in Table \ref{tab:independent_t_tests}, independent samples t-tests compared post-training performance between control and experimental groups. None of the comparisons reached statistical significance, but several comparisons showed moderate to large effect sizes, particularly for Questions 1a ($d = 0.776$) and 1b ($d = -0.956$). The wide confidence intervals for these effects included zero, indicating that while the magnitude of differences is notable, we lack statistical certainty due to sample size or variance.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Independent Samples T-Test Results (Post-Test Comparison Between Groups)}
+    \label{tab:independent_t_tests}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{c c c c c c p{8cm}}
+        \toprule
+        \textbf{Question} & \textbf{t} & \textbf{df} & \textbf{p} & \textbf{Cohen's d} & \textbf{95\% CI (d)} & \textbf{Interpretation} \\
+        \midrule
+        1a & -1.602 & 14 & 0.132 & 0.776 & [-0.266, 1.818] & Moderate group difference favoring experimental; not significant. \\
+        1b & 2.012 & 15 & 0.063 & -0.956 & [-2.016, 0.104] & Large effect favoring control; close to significant. \\
+        2a & 1.633 & 16 & 0.122 & -0.756 & [-1.722, 0.211] & Moderate effect favoring control; not significant. \\
+        2b & -0.351 & 16 & 0.730 & 0.165 & [-0.725, 1.054] & Minimal difference; not significant. \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+Overall, these results highlight both positive indicators—like upward trends in some questions—and areas of concern, particularly where training appears to coincide with a significant performance drop. Importantly, the presence of moderate effects with non-significant $p$-values emphasizes the value of effect size interpretation and the need for continued monitoring or refinement of the training program.
+
+\subsubsection{Repeated Measures ANOVA Tests}
+
+To assess the impact of the training intervention on questionnaire responses, repeated measures ANOVA was applied independently to each item. This approach allowed for the evaluation of three distinct effects: the main effect of time (pre-training vs. post-training), the main effect of group (control vs. experimental), and the interaction between time and group. The use of repeated measures improves statistical power by accounting for within-subject variance \cite{cohen2013}. For each item, within-subjects results report $F$-statistics, $p$-values, and effect sizes using omega squared ($\omega^2$), which provides a less biased estimate of explained variance in small samples \cite{lakens2013}. Between-subjects effects are also included to examine overall differences between groups irrespective of time.
+
+To aid interpretation, descriptive statistics are presented for each group at both time points, including means, standard deviations, and standard errors. In cases where directional trends were observed, line plots are provided to illustrate temporal patterns. Additionally, post hoc comparisons between groups at the post-test stage were conducted using independent-samples $t$-tests. These tests report mean differences, $t$-values, Bonferroni-adjusted $p$-values to correct for multiple comparisons, and effect sizes using Cohen’s $d$, along with 95\% confidence intervals for the magnitude of effects. Effect size reporting and confidence intervals are essential for assessing the practical relevance of findings beyond $p$-value thresholds \cite{wilkinson1999, lakens2013}. This combination of inferential testing, effect quantification, and visualization facilitates a robust and interpretable analysis of item-level training effects.
+
+To assess the effects of a training intervention across multiple questionnaire items, we employed repeated measures ANOVA as the primary inferential framework. This allowed us to evaluate both the main effect of time (pre- vs. post-training) and the interaction between time and group (control vs. experimental). For each question, we reported whether the change over time was statistically significant and whether there were any group-specific patterns. The ANOVA results were complemented by descriptive statistics to identify trends in group means, and post hoc independent samples t-tests were applied to compare group scores at post-test. These post hoc tests allowed for clearer interpretation of group-level differences, even when omnibus effects were not significant, particularly through effect size estimates and directional changes.
+
+Comprehensive, question-by-question ANOVA tables—including $F$‐statistics with degrees of freedom, exact $p$‐values, and $\omega^2$ effect sizes—alongside full post hoc $t$-test outputs (mean differences, Bonferroni-adjusted $p$-values, 95\% confidence intervals, and Cohen’s $d$) and corresponding descriptive statistics and line plots are provided in Appendix~\ref{appendix:similarity_detail}.  This material offers the granular evidence underpinning the summary results in Table~\ref{tab:anova_summary}.
+
+Table~\ref{tab:anova_summary} presents a comprehensive overview of these findings. Each row corresponds to a single question and reports the $p$-values for time and interaction effects, the general trend in score direction, the interpretation of the post hoc comparison, and a final synthesized assessment. To enhance interpretability, we introduced a categorical classification scheme that distinguishes significant positive or negative effects, near-significant changes, and directional trends without statistical significance. This allows for greater resolution in evaluating practical training outcomes. For instance, while Question 1d showed no group interaction, it revealed a strong and statistically significant drop in scores overall—confirmed by descriptive statistics and post hoc testing. Conversely, Question 1b exhibited a promising upward trend in the experimental group, with near-significance in the interaction term and a moderate effect size, indicating a potential training benefit that may warrant further investigation in future studies.
+
+\begin{landscape}
+\begin{table}[htbp]
+\centering
+\caption{Summary of Repeated Measures ANOVA, Post Hoc Tests, and Final Assessment}
+\label{tab:anova_summary}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{p{1cm}p{2.8cm}p{2.8cm}p{2.8cm}p{3.2cm}p{8.5cm}p{3.5cm}}
+\toprule
+\textbf{Q} & \textbf{Time Effect (p)} & \textbf{Time × Team (p)} & \textbf{Direction} & \textbf{Post Hoc Interpretation} & \textbf{Final Assessment} & \textbf{Result Classification} \\
+\midrule
+1a & 0.681 & 0.133 & Mixed & Moderate effect (not significant) & No significant change; slight shift in direction between groups & No Change \\
+1b & 0.179 & 0.055 & Positive (Exp) & Moderate effect (not significant) & Positive trend in experimental group; interaction nearly significant & Near-Significant Positive Change \\
+1c & 0.778 & 0.743 & Positive (Exp) & Not significant & Mild experimental gain; not statistically meaningful & Positive Trend (Not Significant) \\
+1d & 0.001 & 0.549 & Negative & Not significant & Significant decline across both groups; moderate effect confirmed & Significant Negative Change \\
+1e & 0.001 & 0.949 & Negative & Not significant & Significant drop; consistent with post hoc and descriptives & Significant Negative Change \\
+2a & <.001 & 0.471 & Negative & Moderate effect (not significant) & Strong decline observed; consistent across all metrics & Significant Negative Change \\
+2b & 0.039 & 0.543 & Negative & Small effect; not significant & Moderate drop; confirmed by both ANOVA and post hoc & Significant Negative Change \\
+2c & 0.099 & 0.834 & Mixed & Small trend; not significant & No significance, but opposing trends in descriptives & No Change \\
+6a & 0.178 & 0.672 & Negative & Small effect; not significant & Minor decline; no significant effect across metrics & Non-Significant Negative Trend \\
+6b & 0.641 & 0.538 & Neutral & Small effect; not significant & Scores stable; no meaningful change detected & No Change \\
+6c & 0.285 & 0.422 & Negative (Exp) & Small effect (Exp dropped slightly) & Slight drop in experimental group; no statistical significance & Non-Significant Negative Trend \\
+6d & 0.608 & 0.844 & Neutral & Minimal difference; stable scores & Fully stable results across all metrics; no change & No Change \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\end{landscape}
+
+
+\subsection{Free-text Similarity}
+
+Participants described incident timelines in their own words using a free-text section, allowing us to capture their mental models. For the assessment of free text similarity we decided to utilize Sentence-BERT \cite{reimers2019a}.
+
+Sentence-BERT (SBERT) is a siamese extension of the Transformer-based BERT model, specifically designed to derive semantically meaningful fixed-size embeddings for entire sentences or short texts. By capturing sentence-level semantics, SBERT overcomes challenges posed by varied phrasing, domain-specific terminology, and paraphrasing in incident-report narratives, ensuring that semantically similar descriptions map to proximate vectors in the embedding space. In SBERT, two identical BERT encoders share weights and independently process input sentences. Their token-level outputs are aggregated into a single vector using a pooling strategy—commonly mean pooling over the final hidden states. During fine-tuning, SBERT employs objectives such as classification on Natural Language Inference corpora or regression to match cosine similarities with annotated semantic similarity scores. This training aligns inter-sentence distances in the vector space with human judgments, enabling embeddings to capture nuances of meaning, paraphrase relationships, and contextual similarity.
+
+Free-text incident reports capture nuanced descriptions of events, often featuring inconsistent terminology and varied phrasing; comparing their semantic content therefore requires embeddings that balance high accuracy with computational efficiency. By producing sentence embeddings that accurately reflect semantic content, SBERT allows direct comparison of report pairs through cosine-similarity measures, supporting tasks such as clustering, retrieval, and statistical analysis.
+
+We selected the \textit{all-MiniLM-L6-v2} variant to achieve an optimal balance between semantic fidelity and computational efficiency \cite{wang2020}. This model produces 384-dimensional embeddings while occupying only 22 MB on disk, in contrast to BERT-base’s 420 MB footprint.  Despite its compact size, MiniLM retains over 99 \% of BERT-base’s performance on extractive QA (SQuAD 2.0) and the GLUE suite, using only half of the Transformer parameters and FLOPs, and yields a 2.7× inference speed-up on GPU hardware (e.g. processing upwards of 2 000 sentences per second). These characteristics make \textit{all-MiniLM-L6-v2} particularly well-suited for large-scale, interactive analyses of free-text incident reports.
+
+
+\paragraph{Tests}
+
+We condense each participant’s free‐text response into a single SBERT “cohesion” score by first encoding the full response into a 384‐dimensional vector \(e_i\) and then averaging the cosine similarities between \(e_i\) and every other participant’s embedding in the same condition.  Formally, for \(N\) valid responses in a condition,
+\[
+\mathrm{score}_i \;=\;\frac{1}{N-1}\sum_{\substack{j=1\\j\neq i}}^{N}
+\cos\bigl(e_i, e_j\bigr).
+\]
+This procedure produces one independent observation per person, thereby satisfying the assumptions of paired and independent nonparametric tests.
+
+For each participant, we record the pre‐training cohesion score \(\mathrm{pre}_i\) and the post‐training score \(\mathrm{post}_i\), and compute the change score
+\[
+\Delta_i \;=\;\mathrm{post}_i \;-\;\mathrm{pre}_i.
+\]
+To assess whether Team Mental Model training induced a within‐subject improvement, we apply a paired Wilcoxon signed‐rank test to \(\mathrm{pre}_i\) versus \(\mathrm{post}_i\) in the experimental group.  To isolate the training effect from practice or scenario‐familiarity, we further compare the distributions of \(\Delta_i\) between control and experimental participants using an independent‐samples Mann–Whitney U test.
+
+This participant‐level framework yields a transparent, assumption‐light evaluation of semantic convergence.  By reducing each report to one cohesion score and testing pre‐post and between‐group differences nonparametrically, we directly quantify whether TMM training produced a statistically reliable increase in participants’ alignment of incident‐report language.
+
+SBERT calculations were implemented in Python using the \textit{SentenceTransformers} library. The complete source code is available in Appendix~\ref{appendix:sbert}. Then, the extracted and computed fields -namely \textit{participant\_id,} \textit{group}, \textit{pre\_score}, \textit{post\_score}, and \textit{delta\_score}- are exported into a CSV file for further analysis in JASP.
+
+Table~\ref{tab:cohesion-scores} reports the participant‐level SBERT cohesion scores (mean cosine similarity to all peers) before and after training for both control and experimental groups. Figure~\ref{fig:mean-cohesion} shows the group‐level means before and after training, with error bars omitted for clarity.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Participant‐Level SBERT Cohesion Scores by Group and Timepoint}
+    \label{tab:cohesion-scores}
+    \begin{tabular}{p{5cm}cc}
+        \toprule
+        \textbf{Group}                     & \textbf{Pre‐training} & \textbf{Post‐training} \\
+        \midrule
+        Control                            & 0.4764                & 0.4480                \\
+        Experimental                       & 0.4633                & 0.4785                \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.8\textwidth,
+            height=0.5\textwidth,
+            xlabel={Time},
+            ylabel={Mean SBERT Cohesion},
+            xtick={1,2},
+            xticklabels={Pre, Post},
+            ymin=0.40, ymax=0.55,
+            legend style={at={(0.5,-0.2)}, anchor=north, legend columns=2},
+            grid=major
+        ]
+        \addplot[
+            color=blue,
+            mark=square*,
+            thick
+        ] coordinates {
+            (1, 0.4764)
+            (2, 0.4480)
+        };
+        \addlegendentry{Control}
+
+        \addplot[
+            color=red,
+            mark=*,
+            thick
+        ] coordinates {
+            (1, 0.4633)
+            (2, 0.4785)
+        };
+        \addlegendentry{Experimental}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Mean SBERT cohesion scores before and after training for control and experimental groups.}
+    \label{fig:mean-cohesion}
+\end{figure}
+
+We tested pre‐ vs. post‐training cohesion within each group using the Wilcoxon signed‐rank test.  Results are shown in Table~\ref{tab:wilcoxon}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Wilcoxon Signed‐Rank Tests of Pre vs Post Cohesion}
+    \label{tab:wilcoxon}
+    \begin{tabular}{p{5cm}ccc}
+        \toprule
+        \textbf{Comparison}               & \textbf{W} & \textbf{p} & \textbf{Rank‐biserial $r$} \\
+        \midrule
+        Control (pre vs post)             & 45.0       & 0.423      & –0.250                     \\
+        Experimental (pre vs post)        & 18.0       & 0.456      &  0.265                     \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Neither the control refresher nor the Team Mental Model training produced a statistically significant within‐participant change in cohesion ($p>0.4$ in both cases).
+
+We next computed each participant’s change score \(\Delta = \text{post} - \text{pre}\) and compared these between groups using Mann–Whitney U.  Descriptive means appear in Table~\ref{tab:delta-descriptives}, and the test results in Table~\ref{tab:mannwhitney}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Descriptive Statistics of Change Scores \(\Delta\)}
+    \label{tab:delta-descriptives}
+    \begin{tabular}{p{5cm}cc}
+        \toprule
+        \textbf{Group}      & \textbf{Mean \(\Delta\)} & \textbf{Median \(\Delta\)} \\
+        \midrule
+        Control             & \(-0.0284\)              & \(-0.0027\)                \\
+        Experimental        & \(+0.0152\)              & \(-0.0254\)                \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Mann–Whitney U Test on Change Scores \(\Delta\)}
+    \label{tab:mannwhitney}
+    \begin{tabular}{p{6cm}ccc}
+        \toprule
+        \textbf{Test}                             & \textbf{U} & \textbf{p} & \textbf{Rank‐biserial $r$} \\
+        \midrule
+        Experimental vs Control \(\Delta\)        & 20.0       & 0.397      & 0.286                      \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.8\textwidth,
+            height=0.5\textwidth,
+            xlabel={Group},
+            ylabel={Mean \(\Delta\) Cohesion},
+            xtick={1,2},
+            xticklabels={Control, Experimental},
+            ymin=-0.10, ymax=0.10,
+            legend style={at={(0.5,-0.2)}, anchor=north},
+            grid=major
+        ]
+        \addplot[
+            color=blue,
+            mark=square*,
+            thick
+        ] coordinates {
+            (1, -0.0284)
+            (2,  0.0152)
+        };
+        \addlegendentry{\(\overline{\Delta}\)}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Mean change in SBERT cohesion (\(\Delta\)) by group.}
+    \label{fig:delta-scores}
+\end{figure}
+
+Figure~\ref{fig:delta-scores} plots the group means of \(\Delta\); control shows a slight decrease, experimental a slight increase, but the difference is non‐significant.
+
+Although the experimental group’s mean cohesion rose descriptively from 0.4633 to 0.4785, the Wilcoxon signed‐rank test was non‐significant (W = 18.0, p = 0.456, \(r\) = 0.265).  The control group’s mean fell slightly, also non‐significant (W = 45.0, p = 0.423, \(r\) = -0.250).  Comparing change scores, the experimental cohort’s modest gain (+0.0152) did not significantly exceed the control’s loss (-0.0284) (U = 20.0, p = 0.397, \(r\) = 0.286).  These results indicate that, with the current sample, Team Mental Model training did not produce a reliably greater improvement in semantic cohesion than the control intervention, suggesting that observed fluctuations may stem from practice effects or individual variability rather than the TMM curriculum.
+
+\section{Accuracy}
+
+This section addresses Sub-Research Question 2 (SRQ2), examining whether the TMM-specific training intervention led to a greater improvement in Team Mental Model (TMM) accuracy compared to the general security training. TMM accuracy was measured using the custom checklists derived from the Gold Standard Models for each scenario, applied to the team leader reports. Scores represent the number of key elements correctly identified or addressed out of a possible 10 for each scenario.
+
+\subsection{Accuracy Scores and Within-Team Changes}
+
+Table \ref{tab:accuracy_scores} presents the accuracy scores for both teams across the two scenarios and the calculated within-team changes.
+
+\begin{table}[htbp]
+\centering
+\caption{TMM Accuracy Scores and Within-Team Changes}
+\label{tab:accuracy_scores}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Team} & \textbf{Scenario A (Pre)} & \textbf{Scenario B (Post)} & \textbf{Change ($\Delta$)} \\
+\midrule
+Team A (Control)      & 2.0 & 3.5 & +1.5 \\
+Team B (Experimental) & 3.5 & 2.5 & $-$1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The results show:
+\begin{itemize}
+    \item Team A (Control) demonstrated an increase in accuracy (+1.5 points) from Scenario A to Scenario B.
+    \item Team B (Experimental) demonstrated a decrease in accuracy ($-$1.0 points) from Scenario A to Scenario B.
+\end{itemize}
+
+Notably, the overall accuracy scores achieved by both teams were low across both scenarios, with the highest score being 3.5 out of a possible 10.
+
+\subsection{Difference-in-Differences Analysis}
+
+To isolate the relative effect of the TMM-specific training, the difference-in-differences (DiD) was calculated by comparing the change in Team B to the change in Team A.
+
+\begin{equation}
+    DiD = \Delta_{Team B} - \Delta_{Team A} = (-1.0) - (+1.5) = -2.5
+\end{equation}
+
+The DiD value for TMM accuracy is -2.5 points. This negative value indicates that the change in accuracy for the experimental group (Team B) was 2.5 points lower than the change observed in the control group (Team A).
+
+The DiD analysis for TMM accuracy does not support the hypothesis that the TMM-specific training intervention improved accuracy more effectively than the general security training. In fact, the results suggest a negative relative effect, with the control group showing improvement while the experimental group showed a decline in accuracy based on the leader reports.
+
+The analysis of TMM accuracy, measured via checklist scores against Gold Standard Models, failed to support SRQ2. The experimental group did not show greater improvement in accuracy compared to the control group; instead, they showed a relative decline. The overall low accuracy scores achieved by both teams highlight potential challenges in either the teams' ability to develop accurate situational models during the exercises or their ability (or willingness) to articulate these models in written reports. These findings, combined with the similarity results, suggest that the specific TMM training intervention used in this study did not demonstrably enhance shared understanding (similarity or accuracy) within the context of these \textit{ad hoc} teams and scenarios more than general security training.
+

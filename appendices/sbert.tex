@@ -1,0 +1,130 @@
+The following script automates the extraction of participant‐level SBERT cohesion scores from raw free‐text responses and formats them for downstream analysis in JASP. It reads four input CSV files-each containing participant\_id and response columns for control and experimental groups before and after training-drops any blank entries, and uses the \textit{all-MiniLM-L6-v2} model to embed each full response. By computing the cosine‐similarity matrix within each condition and averaging across peers, the code produces a single “cohesion” score per participant per timepoint.
+
+Next, the script pivots these long‐form scores into a wide table, infers each participant’s group (control vs experimental), and computes pre–post differences (\textit{delta\_score}). The final output, \textit{participant\_scores\_wide.csv}, contains exactly the columns needed - \textit{participant\_id,} \textit{group}, \textit{pre\_score}, \textit{post\_score}, and \textit{delta\_score} - for performing paired Wilcoxon and independent Mann–Whitney U tests in JASP.
+
+% Color Definitions from GitHub Light
+\definecolor{ghbg}{rgb}{1.0, 1.0, 1.0}             % Background (#ffffff)
+\definecolor{ghcomment}{rgb}{0.415, 0.451, 0.490}  % #6a737d
+\definecolor{ghkeyword}{rgb}{0.843, 0.227, 0.286}  % #d73a49
+\definecolor{ghstring}{rgb}{0.012, 0.184, 0.384}   % #032f62
+\definecolor{ghconstant}{rgb}{0.0, 0.361, 0.773}   % #005cc5
+\definecolor{ghfunction}{rgb}{0.435, 0.259, 0.757} % #6f42c1
+\definecolor{ghvariable}{rgb}{0.89, 0.38, 0.035}   % #e36209
+\definecolor{ghgray}{rgb}{0.6, 0.6, 0.6}
+
+\lstdefinestyle{githublight}{
+  language=Python,
+  backgroundcolor=\color{ghbg},
+  commentstyle=\color{ghcomment}\itshape,
+  keywordstyle=\color{ghkeyword}\bfseries,
+  stringstyle=\color{ghstring},
+  numberstyle=\tiny\color{ghgray},
+  identifierstyle=\color{black},
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  keepspaces=true,
+  showstringspaces=false,
+  numbers=left,
+  numbersep=5pt,
+  tabsize=2,
+  captionpos=b,
+  % Fix underscores, tildes, etc.
+  literate=
+    {_}{{\char`_}}1
+    {^}{{\char`^}}1
+    {~}{{\char`\~}}1
+    {`}{{\char`\`}}1
+    {\\}{{\textbackslash}}1
+}
+
+\lstset{style=githublight}
+
+\lstdefinelanguage{PythonGitHub}{
+  language=Python,
+  morekeywords={self, True, False, None},
+  alsoletter={.},
+}
+
+
+\begin{lstlisting}[language=PythonGitHub, caption=Source code for data preparation running SBERT against free-text raw data]
+
+import pandas as pd
+import numpy as np
+from sentence_transformers import SentenceTransformer, util
+
+# 1. Configuration
+MODEL_NAME = 'all-MiniLM-L6-v2'
+dataset = {
+    'ctrl_pre': 'data/control-pre.csv',
+    'ctrl_post': 'data/control-post.csv',
+    'exp_pre': 'data/experimental-pre.csv',
+    'exp_post': 'data/experimental-post.csv'
+}
+
+# 2. Initialize SBERT
+model = SentenceTransformer(MODEL_NAME, device='cpu')
+
+# 3. Compute per-participant SBERT cohesion scores in "long" form
+records = []
+for condition, path in dataset.items():
+    # Load each condition's CSV; expect columns: participant_id,response
+    df = pd.read_csv(path, keep_default_na=False)
+    # Drop blank responses
+    valid = df[df['response'].str.strip() != '']
+    if valid.empty:
+        continue
+
+    pids = valid['participant_id'].tolist()
+    texts = valid['response'].tolist()
+
+    # Embed all valid responses
+    embs = model.encode(
+        texts,
+        convert_to_tensor=True,
+        batch_size=32,
+        show_progress_bar=False
+    )
+
+    # Cosine-similarity matrix
+    sim_mat = util.cos_sim(embs, embs).cpu().numpy()
+    np.fill_diagonal(sim_mat, np.nan)
+
+    # Row-wise mean -> one score per participant
+    scores = np.nanmean(sim_mat, axis=1)
+
+    # Record results
+    for pid, score in zip(pids, scores):
+        records.append({
+            'participant_id': pid,
+            'condition': condition,
+            'score': float(score)
+        })
+
+# 4. Build a long-form DataFrame
+df_scores = pd.DataFrame.from_records(records)
+
+# 5. Pivot to wide form: one column per condition
+df_wide = df_scores.pivot(index='participant_id', columns='condition', values='score')
+
+# 6. Infer group membership
+df_wide['group'] = np.where(df_wide['ctrl_pre'].notna(), 'control', 'experimental')
+
+# 7. Assemble pre, post, and delta columns
+df_wide['pre_score'] = df_wide['ctrl_pre'].fillna(df_wide['exp_pre'])
+df_wide['post_score'] = df_wide['ctrl_post'].fillna(df_wide['exp_post'])
+df_wide['delta_score'] = df_wide['post_score'] - df_wide['pre_score']
+
+# 8. Select and reorder for export
+out = df_wide.reset_index()[[
+    'participant_id',
+    'group',
+    'pre_score',
+    'post_score',
+    'delta_score'
+]]
+
+# 9. Save wide CSV for JASP
+out.to_csv('participant_scores_wide.csv', index=False)
+print(f"Wrote {len(out)} participants to 'participant_scores_wide.csv'")
+
+\end{lstlisting}

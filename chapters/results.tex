@@ -14,7 +14,7 @@ The paired samples t-tests, given in Table \ref{tab:paired_t_tests}, revealed di
 
 Encouragingly, several items showed positive trends, even if not statistically significant. Question 1b, for instance, showed a moderate improvement ($t(16) = 1.692$, $p = 0.110$, $d = -0.827$), and 1a and 6b showed small non-significant gains, with effects in the expected direction. While these did not reach the conventional $p < 0.05$ threshold, their effect sizes and direction suggest potential for improvement with a larger sample or adjusted training content.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Paired Samples T-Test Results Across All Questions}
     \label{tab:paired_t_tests}
@@ -40,7 +40,7 @@ Encouragingly, several items showed positive trends, even if not statistically s
 
 Presented in Table \ref{tab:independent_t_tests}, independent samples t-tests compared post-training performance between control and experimental groups. None of the comparisons reached statistical significance, but several comparisons showed moderate to large effect sizes, particularly for Questions 1a ($d = 0.776$) and 1b ($d = -0.956$). The wide confidence intervals for these effects included zero, indicating that although the magnitude of the observed differences is notable, statistical certainty is lacking—potentially due to limited sample size or high variance.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Independent Samples T-Test Results (Post-Test Comparison Between Groups)}
     \label{tab:independent_t_tests}
@@ -73,7 +73,7 @@ Comprehensive, question-by-question ANOVA tables—including $F$‐statistics wi
 Table~\ref{tab:anova_summary} presents a comprehensive overview of these findings. Each row corresponds to a single question and reports the $p$-values for time and interaction effects, the general trend in score direction, the interpretation of the post hoc comparison, and a final synthesized assessment. To enhance interpretability, a categorical classification scheme was introduced to distinguish between significant positive or negative effects, near-significant changes, and directional trends lacking statistical significance. This allows for greater resolution in evaluating practical training outcomes. For instance, while Question 1d showed no group interaction, it revealed a strong and statistically significant drop in scores overall—confirmed by descriptive statistics and post hoc testing. Conversely, Question 1b exhibited a promising upward trend in the experimental group, with near-significance in the interaction term and a moderate effect size, indicating a potential training benefit that may warrant further investigation in future studies.
 
 \begin{landscape}
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Summary of Repeated Measures ANOVA, Post Hoc Tests, and Final Assessment}
 \label{tab:anova_summary}
@@ -105,11 +105,11 @@ Table~\ref{tab:anova_summary} presents a comprehensive overview of these finding
 
 Participants described incident timelines in their own words using a free-text section, allowing us to capture their mental models. For the assessment of free-text similarity, Sentence-BERT (SBERT) was selected as the underlying embedding model\cite{reimers2019a}.
 
-(SBERT) is a siamese extension of the Transformer-based Bidirectional encoder representations from transformers (BERT) model, specifically designed to derive semantically meaningful fixed-size embeddings for entire sentences or short texts. By capturing sentence-level semantics, SBERT overcomes challenges posed by varied phrasing, domain-specific terminology, and paraphrasing in incident-report narratives, ensuring that semantically similar descriptions map to proximate vectors in the embedding space. In SBERT, two identical BERT encoders share weights and independently process input sentences. Their token-level outputs are aggregated into a single vector using a pooling strategy—commonly mean pooling over the final hidden states. During fine-tuning, SBERT employs objectives such as classification on Natural Language Inference corpora or regression to match cosine similarities with annotated semantic similarity scores. This training aligns inter-sentence distances in the vector space with human judgments, enabling embeddings to capture nuances of meaning, paraphrase relationships, and contextual similarity.
+SBERT is a Siamese extension of the Transformer-based Bidirectional Encoder Representations from Transformers (BERT) architecture, developed to produce semantically meaningful, fixed-size embeddings for entire sentences or short texts. Unlike models that operate at the token level, SBERT captures sentence-level semantics, making it particularly useful for handling variations in phrasing, domain-specific terminology, and paraphrasing—common features of incident-report narratives. This capability ensures that semantically similar statements are mapped to nearby vectors in the embedding space. SBERT operates by using two identical BERT encoders with shared weights to independently process pairs of input sentences. The resulting token-level outputs are then aggregated into a single vector, typically via mean pooling over the final hidden states. During fine-tuning, SBERT is trained on tasks such as natural language inference or semantic textual similarity, using classification or regression objectives to align cosine similarity scores with human-annotated semantic judgments. This training process enables SBERT to represent subtle differences in meaning and contextual similarity, making it well-suited for measuring cohesion in textual data.
 
 Free-text incident reports capture nuanced descriptions of events, often featuring inconsistent terminology and varied phrasing; comparing their semantic content therefore requires embeddings that balance high accuracy with computational efficiency. By producing sentence embeddings that accurately reflect semantic content, SBERT allows direct comparison of report pairs through cosine-similarity measures, supporting tasks such as clustering, retrieval, and statistical analysis.
 
-The \textit{all-MiniLM-L6-v2} variant of Sentence-BERT was selected to balance semantic precision with computational efficiency \cite{wang2020}. This particular architecture was not chosen based on corpus size, but rather for its demonstrated capability to produce high-quality sentence embeddings that effectively capture subtle semantic relationships, even within small datasets. Previous studies have shown that SBERT consistently outperforms standard BERT models on semantic textual similarity benchmarks, requiring minimal fine-tuning \cite{reimers2019a}. These characteristics make SBERT particularly suitable for evaluating cohesion in free-text incident reports, where the objective is to assess conceptual consistency rather than to train a language model from the ground up.
+The \textit{all-MiniLM-L6-v2} variant of SBERT was selected to balance semantic precision with computational efficiency \cite{wang2020}. This particular architecture was not chosen based on corpus size, but rather for its demonstrated capability to produce high-quality sentence embeddings that effectively capture subtle semantic relationships, even within small datasets. Previous studies have shown that SBERT consistently outperforms standard BERT models on semantic textual similarity benchmarks, requiring minimal fine-tuning \cite{reimers2019a}. These characteristics make SBERT particularly suitable for evaluating cohesion in free-text incident reports, where the objective is to assess conceptual consistency rather than to train a language model from the ground up.
 
 This model produces 384-dimensional embeddings while occupying only 22 MB on disk, in contrast to BERT-base’s 420 MB footprint. Despite its compact size, MiniLM retains over 99 \% of BERT-base’s performance on extractive QA (SQuAD 2.0) and the GLUE suite, using only half of the Transformer parameters and FLOPs, and yields a 2.7× inference speed-up on GPU hardware (e.g. processing upwards of 2 000 sentences per second). These characteristics make \textit{all-MiniLM-L6-v2} particularly well-suited for large-scale, interactive analyses of free-text incident reports.
 
@@ -136,7 +136,7 @@ SBERT calculations were implemented in Python using the \textit{SentenceTransfor
 
 Table~\ref{tab:cohesion-scores} reports the participant‐level SBERT cohesion scores (mean cosine similarity to all peers) before and after training for both control and experimental groups. Figure~\ref{fig:mean-cohesion} shows the group‐level means before and after training, with error bars omitted for clarity.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Participant‐Level SBERT Cohesion Scores by Group and Timepoint}
     \label{tab:cohesion-scores}
@@ -150,7 +150,7 @@ Table~\ref{tab:cohesion-scores} reports the participant‐level SBERT cohesion s
     \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}
         \begin{axis}[
@@ -191,7 +191,7 @@ Table~\ref{tab:cohesion-scores} reports the participant‐level SBERT cohesion s
 
 Pre- vs. post-training cohesion within each group was tested using the Wilcoxon signed-rank test. Results are shown in Table~\ref{tab:wilcoxon}.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Wilcoxon Signed‐Rank Tests of Pre vs Post Cohesion}
     \label{tab:wilcoxon}
@@ -209,7 +209,7 @@ Neither the control refresher nor the Team Mental Model training produced a stat
 
 Each participant's change score ($\Delta = \text{post} - \text{pre}$) was subsequently computed and compared between groups using the Mann--Whitney $U$ test. Descriptive means appear in Table~\ref{tab:delta-descriptives}, and the test results in Table~\ref{tab:mannwhitney}.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Descriptive Statistics of Change Scores \(\Delta\)}
     \label{tab:delta-descriptives}
@@ -223,7 +223,7 @@ Each participant's change score ($\Delta = \text{post} - \text{pre}$) was subseq
     \end{tabular}
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Mann–Whitney U Test on Change Scores \(\Delta\)}
     \label{tab:mannwhitney}
@@ -237,7 +237,7 @@ Each participant's change score ($\Delta = \text{post} - \text{pre}$) was subseq
 \end{table}
 
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}
         \begin{axis}[
@@ -272,13 +272,13 @@ Although the experimental group’s mean cohesion rose descriptively from 0.4633
 
 \section{Accuracy}
 
-This section addresses Sub-Research Question 2 (SRQ2) by examining whether the team-mental-model (TMM)–specific training produced a greater improvement in TMM accuracy than the general security training. Accuracy was operationalized through custom checklists derived from the Gold-Standard Models for each scenario; the resulting scores, which range from 0 to 10, reflect the number of key elements correctly identified in the team-leader reports.
+This section addresses Sub-Research Question 2 (SRQ2) by examining whether the team mental model (TMM)–specific training produced a greater improvement in TMM accuracy than the general security training. Accuracy was operationalized through custom checklists derived from the Gold-Standard Models for each scenario; the resulting scores, which range from 0 to 10, reflect the number of key elements correctly identified in the team-leader reports.
 
 \subsection{Accuracy Scores and Within-Team Changes}
 
 Table~\ref{tab:accuracy_scores} reports the accuracy scores for both teams across the two scenarios together with the within-team change from Scenario A (pre-training) to Scenario B (post-training). Because the checklist is capped at ten points, each one-point change represents a 10 percent shift in the proportion of Gold-Standard elements captured.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{TMM accuracy scores (0–10 scale) and corresponding within-team changes}
 \label{tab:accuracy_scores}
@@ -286,19 +286,19 @@ Table~\ref{tab:accuracy_scores} reports the accuracy scores for both teams acros
 \toprule
 \textbf{Team} & \textbf{Scenario A (Pre)} & \textbf{Scenario B (Post)} & \textbf{Change ($\Delta$)} \\
 \midrule
-Team A (Control)      & 5.0 & 4.5 & $-0.5$ \\
-Team B (Experimental) & 4.5 & 5.5 & $+1.0$ \\
+Control      & 5.0 & 4.5 & $-0.5$ \\
+Experimental & 4.5 & 5.5 & $+1.0$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The baseline scores in Scenario A were comparable, with Team A recording 5.0 points and Team B 4.5 points. After training, Team A’s accuracy declined to 4.5, yielding a within-team change of $-0.5$ points (a 5 percent decrease), whereas Team B’s accuracy increased to 5.5, corresponding to a within-team gain of $+1.0$ points (a 10 percent increase). Although both teams still captured only about half of the Gold-Standard content, Team B exhibited a clear post-training improvement while Team A did not.
+The baseline scores in Scenario A were comparable, with control group recording 5.0 points and experimental group 4.5 points. After training, control group’s accuracy declined to 4.5, yielding a within-team change of $-0.5$ points (a 5 percent decrease), whereas experimental group’s accuracy increased to 5.5, corresponding to a within-team gain of $+1.0$ points (a 10 percent increase). Although both teams still captured only about half of the Gold-Standard content, experimental group exhibited a clear post-training improvement while control group did not.
 
 \subsection{Difference-in-Differences Analysis}
 
 To isolate the relative effect of the TMM-specific training, a difference-in-differences (DiD) estimate was computed by subtracting the change observed in the control group from that observed in the experimental group:
 \begin{equation}
-    DiD = \Delta_{\text{Team B}} - \Delta_{\text{Team A}}
+    DiD = \Delta_{\text{experimental group}} - \Delta_{\text{control group}}
          = (+1.0) - (-0.5)
          = +1.5.
 \end{equation}
